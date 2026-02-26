@@ -1,0 +1,8 @@
+<div
+  class="sidebar-item"
+  [ngClass]="router.url === navLink() ? 'bg-light' : ''"
+  [routerLink]="navLink()"
+>
+<i class={{itemIcon()}}></i>
+  {{ itemName() }}
+</div>

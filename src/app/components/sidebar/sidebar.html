@@ -1,0 +1,36 @@
+<div class="sidebar shadow">
+  <div class="sidebar-icon">
+    <div>
+      <img src="images/beacon-logo.png" alt="beacon-logo" width="120" />
+    </div>
+  </div>
+  <hr />
+  <div>
+    <app-sidebar-item [itemName]="'Home'" [itemIcon]="'bi bi-house-fill'" [navLink]="'/home'" />
+    <app-sidebar-item
+      [itemName]="'Ticket'"
+      [itemIcon]="'bi bi-ticket-perforated-fill'"
+      [navLink]="'/ticket'"
+    />
+    <app-sidebar-item
+      [itemName]="'Clients'"
+      [itemIcon]="'bi bi-person-bounding-box'"
+      [navLink]="'/ticket'"
+    />
+    <app-sidebar-item
+      [itemName]="'Reports'"
+      [itemIcon]="'bi bi-bar-chart-line-fill'"
+      [navLink]="'/ticket'"
+    />
+    <app-sidebar-item
+      [itemName]="'Ticket Settings'"
+      [itemIcon]="'bi bi-ticket-detailed'"
+      [navLink]="'/ticket'"
+    />
+    <app-sidebar-item
+      [itemName]="'Logs'"
+      [itemIcon]="'bi bi-card-list'"
+      [navLink]="'/ticket'"
+    />
+  </div>
+</div>

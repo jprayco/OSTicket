@@ -1,0 +1,32 @@
+.ticket-card {
+  padding: 1rem;
+  text-align: center;
+  border-radius: 15px;
+  font-weight: bold;
+  width: 10rem;
+  margin: 0 5px;
+}
+
+.card-outline {
+  border: 1px solid #dbdbdb;
+}
+
+.card-green {
+  background-color: #e9f5e5;
+  color: #198754;
+}
+
+.card-blue {
+  background-color: #e5eef5;
+  color: #196887;
+}
+
+.card-yellow {
+  background-color: #f5f5e5;
+  color: #878519;
+}
+
+.card-red {
+  background-color: #f5e5e5;
+  color: #871919;
+}
