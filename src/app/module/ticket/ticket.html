@@ -1,4 +1,109 @@
-<app-layout [currentPage]="'Ticket'">
-  ticketpage
-</app-layout>
+<app-layout>
+  <app-ticket-nav />
+  <div class="d-flex justify-content-end my-3">
+    <div class="col-3 d-flex">
+      <button class="btn btn-light mx-1 col-4"><i class="bi bi-funnel"></i> Filter</button>
+      <input class="form-control" placeholder="search" type="search" />
+    </div>
+  </div>
+  <app-ticket-item
+    [priority]="'Low'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+   <app-ticket-item
+    [priority]="'Low'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
 
+  <app-ticket-item
+    [priority]="'Medium'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+   <app-ticket-item
+    [priority]="'Low'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+  <app-ticket-item
+    [priority]="'High'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+   <app-ticket-item
+    [priority]="'Low'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+   <app-ticket-item
+    [priority]="'Low'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+   <app-ticket-item
+    [priority]="'Low'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+  <app-ticket-item
+    [priority]="'Very High'"
+    [ticketStatus]="'Open'"
+    [client]="'DOT'"
+    [ticketClass]="'Incident'"
+    [ticketNumber]="'DOT-1'"
+    [failingDate]="'March 3, 2026'"
+    [title]="'Server Down'"
+    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  />
+  <nav aria-label="Page navigation example" class="d-flex justify-content-end">
+    <ul class="pagination">
+      <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+      <li class="page-item"><a class="page-link" href="#">1</a></li>
+      <li class="page-item"><a class="page-link" href="#">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">3</a></li>
+      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+    </ul>
+  </nav>
+</app-layout>

@@ -9,5 +9,5 @@ import { Sidebar } from '../sidebar/sidebar';
   styleUrl: './layout.scss',
 })
 export class Layout {
-  currentPage = input('');
+
 }

@@ -1,0 +1,41 @@
+<div class="mt-3">
+
+
+  <div class="ticket-card" [ngClass]="setPriorityColorBorder()">
+    <div class="d-flex justify-content-between">
+      <small [ngClass]="setPriorityColor()"
+        ><i class="bi bi-circle-fill"></i> {{ priority() }}</small
+      >
+      <small>{{ ticketStatus() }} </small>
+    </div>
+
+    <div class="row m-0 p-0">
+      <div class="col-6 p-0 m-0">
+        <div>
+          <small>Client : {{ client() }}</small>
+        </div>
+        <div>
+          <small class=""> Classification : {{ ticketClass() }} </small>
+        </div>
+        <div>
+          <small>Created By : John Doe</small>
+        </div>
+      </div>
+      <div class="col-6 p-0 m-0">
+        <div>
+          <small>Ticket Number : {{ ticketNumber() }}</small>
+        </div>
+        <div>
+          <small>Created Date : {{ failingDate() }}</small>
+        </div>
+        <div>
+          <small>Failing Date : {{ failingDate() }}</small>
+        </div>
+      </div>
+    </div>
+    <div class="fw-bold h5" [ngClass]="setPriorityColorTitle()">{{ title() }}</div>
+    <div class="bg-light rounded p-2">
+      {{ticketDescription()}}
+    </div>
+  </div>
+</div>
