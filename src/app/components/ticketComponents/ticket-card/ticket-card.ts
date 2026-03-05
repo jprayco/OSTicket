@@ -1,9 +1,9 @@
-import { NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
+import { PriorityTextColor } from "../../../directives/priority-text-color";
 
 @Component({
   selector: 'app-ticket-card',
-  imports: [NgClass],
+  imports: [ PriorityTextColor],
   templateUrl: './ticket-card.html',
   styleUrl: './ticket-card.scss',
 })
@@ -16,13 +16,4 @@ export class TicketCard {
   ticketClass = input('')
   ticketStatus = input('')
 
-  setPriorityColor(): string {
-    switch(this.priority()) {
-      case 'Low': return 'text-success';
-      case 'Medium': return 'text-warning';
-      case 'High': return 'text-danger';
-      case 'Very High': return 'text-danger';
-      default: return 'text-secondary';
-    }
-  }
 }

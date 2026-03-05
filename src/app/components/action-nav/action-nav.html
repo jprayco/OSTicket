@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-end my-3">
+  <div class="d-flex">
+    <app-modal-button
+      [modalId]="'create-ticket'"
+      [btnName]="'Create'"
+      [btnIcon]="'bi bi-plus'"
+      [btnStyle]="'btn btn-primary'"
+    />
+    <app-modal-button
+      [modalId]="'filter'"
+      [btnName]="'Filter'"
+      [btnIcon]="'bi bi-funnel'"
+      [btnStyle]="'btn btn-light mx-1'"
+    />
+    <input class="input-border" placeholder="search" type="search" />
+  </div>
+</div>
+
+<app-modal-form [modalId]="'create-ticket'" [title]="'Create Ticket'">
+  <app-ticket-form />
+</app-modal-form>
+
+<app-modal-form [modalId]="'filter'" [title]="'Filter'"> Filter </app-modal-form>

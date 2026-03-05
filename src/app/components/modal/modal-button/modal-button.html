@@ -1,0 +1,8 @@
+<button
+  type="button"
+  class="{{btnStyle()}}"
+  data-bs-toggle="modal"
+  [attr.data-bs-target]="'#' + modalId()"
+>
+  <i class="{{ btnIcon() }}"></i> {{ btnName() }}
+</button>

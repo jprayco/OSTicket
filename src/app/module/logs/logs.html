@@ -1,4 +1,47 @@
 <app-layout>
-  logspage
+  <div class="d-flex justify-content-end my-3">
+    <div class="col-3 d-flex">
+      <button class="btn btn-light mx-1 col-4"><i class="bi bi-funnel"></i> Filter</button>
+      <input class="form-control" placeholder="search" type="search" />
+    </div>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Company Code</th>
+        <th scope="col">Company Name</th>
+        <th scope="col">Contract Period</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">DOT</th>
+        <td>Department of Tourism</td>
+        <td>January 24, 2025 - January 24, 2026</td>
+        <td><button class="btn btn-primary">View</button></td>
+      </tr>
+      <tr>
+        <th scope="row">DOT</th>
+        <td>Department of Tourism</td>
+        <td>January 24, 2025 - January 24, 2026</td>
+        <td><button class="btn btn-primary">View</button></td>
+      </tr>
+      <tr>
+        <th scope="row">DOT</th>
+        <td>Department of Tourism</td>
+        <td>January 24, 2025 - January 24, 2026</td>
+        <td><button class="btn btn-primary">View</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <nav aria-label="Page navigation example" class="d-flex justify-content-end">
+    <ul class="pagination">
+      <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+      <li class="page-item"><a class="page-link" href="#">1</a></li>
+      <li class="page-item"><a class="page-link" href="#">2</a></li>
+      <li class="page-item"><a class="page-link" href="#">3</a></li>
+      <li class="page-item"><a class="page-link" href="#">Next</a></li>
+    </ul>
+  </nav>
 </app-layout>
-

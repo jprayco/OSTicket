@@ -1,5 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
+import Keycloak from 'keycloak-js';
 
 @Component({
   selector: 'app-header',
@@ -8,7 +9,12 @@ import { Router } from '@angular/router';
   styleUrl: './header.scss',
 })
 export class Header {
- router = inject(Router);
+  router = inject(Router);
+  private keycloak = inject(Keycloak); // ← inject directly, no custom service needed
+
+  get username(): string {
+    return this.keycloak.tokenParsed?.['preferred_username'] ?? 'Guest';
+  }
 
   pathToPageName: Record<string, string> = {
     '/home': 'Home',
@@ -17,13 +23,34 @@ export class Header {
     '/ticket/resolved': 'Resolved Tickets',
     '/ticket/closed': 'Closed Tickets',
     '/ticket/failed': 'Failed Tickets',
-    '/client': 'Client',
+    '/cr-ticket/new-ticket': 'New CR Tickets',
+    '/cr-ticket/pending': 'Pending CR Tickets',
+    '/cr-ticket/resolved': 'Resolved CR Tickets',
+    '/cr-ticket/closed': 'Closed CR Tickets',
+    '/cr-ticket/failed': 'Failed CR Tickets',
+    '/client': 'Clients',
     '/reports': 'Reports',
     '/ticket-settings': 'Ticket Settings',
     '/logs': 'Logs',
   };
 
   get currentPage(): string {
-    return this.pathToPageName[this.router.url] ?? 'Ticket';
+    const url = this.router.url;
+
+    // check static routes first
+    if (this.pathToPageName[url]) {
+      return this.pathToPageName[url];
+    }
+
+    // check dynamic routes
+    if (url.match(/^\/ticket\/[^/]+$/)) {
+      return 'Ticket';
+    }
+
+    return '';
+  }
+
+  logout() {
+    this.keycloak.logout({ redirectUri: 'http://localhost:4200' });
   }
 }

@@ -7,30 +7,43 @@
   <hr />
   <div>
     <app-sidebar-item [itemName]="'Home'" [itemIcon]="'bi bi-house-fill'" [navLink]="'/home'" />
-    <app-sidebar-item
-      [itemName]="'Ticket'"
-      [itemIcon]="'bi bi-ticket-perforated-fill'"
-      [navLink]="'/ticket/new-ticket'"
-    />
-    <app-sidebar-item
-      [itemName]="'Clients'"
-      [itemIcon]="'bi bi-person-bounding-box'"
-      [navLink]="'/client'"
-    />
-    <app-sidebar-item
-      [itemName]="'Reports'"
-      [itemIcon]="'bi bi-bar-chart-line-fill'"
-      [navLink]="'/reports'"
-    />
-    <app-sidebar-item
-      [itemName]="'Ticket Settings'"
-      [itemIcon]="'bi bi-ticket-detailed'"
-      [navLink]="'/ticket-settings'"
-    />
-    <app-sidebar-item
-      [itemName]="'Logs'"
-      [itemIcon]="'bi bi-card-list'"
-      [navLink]="'/logs'"
-    />
+    @if (hasAccess(nav_ticket_user_role)) {
+      <app-sidebar-item
+        [itemName]="'Ticket'"
+        [itemIcon]="'bi bi-ticket-perforated-fill'"
+        [navLink]="'/ticket/new-ticket'"
+      />
+    }
+    @if (hasAccess(nav_crticket_user_role)) {
+      <app-sidebar-item
+        [itemName]="'CR Ticket'"
+        [itemIcon]="'bi bi-ticket-detailed-fill'"
+        [navLink]="'/cr-ticket/new-ticket'"
+      />
+    }
+    @if (hasAccess(nav_client_user_role)) {
+      <app-sidebar-item
+        [itemName]="'Clients'"
+        [itemIcon]="'bi bi-person-bounding-box'"
+        [navLink]="'/client'"
+      />
+    }
+    @if (hasAccess(nav_reports_user_role)) {
+      <app-sidebar-item
+        [itemName]="'Reports'"
+        [itemIcon]="'bi bi-bar-chart-line-fill'"
+        [navLink]="'/reports'"
+      />
+    }
+    @if (hasAccess(nav_ticket_settings_user_role)) {
+      <app-sidebar-item
+        [itemName]="'Ticket Settings'"
+        [itemIcon]="'bi bi-ticket-detailed'"
+        [navLink]="'/ticket-settings'"
+      />
+    }
+    @if (hasAccess(nav_logs_user_role)) {
+      <app-sidebar-item [itemName]="'Logs'" [itemIcon]="'bi bi-card-list'" [navLink]="'/logs'" />
+    }
   </div>
 </div>

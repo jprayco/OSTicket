@@ -45,6 +45,42 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'ticket/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'cr-ticket/new-ticket',
+    loadComponent: () => {
+      return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
+    },
+  },
+  {
+    path: 'cr-ticket/pending',
+    loadComponent: () => {
+      return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
+    },
+  },
+  {
+    path: 'cr-ticket/resolved',
+    loadComponent: () => {
+      return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
+    },
+  },
+  {
+    path: 'cr-ticket/closed',
+    loadComponent: () => {
+      return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
+    },
+  },
+  {
+    path: 'cr-ticket/failed',
+    loadComponent: () => {
+      return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
+    },
+  },
+  {
     path: 'client',
     loadComponent: () => {
       return import('./module/client/client').then((m) => m.Client);
@@ -66,6 +102,12 @@ export const routes: Routes = [
     path: 'logs',
     loadComponent: () => {
       return import('./module/logs/logs').then((m) => m.Logs);
+    },
+  },
+  {
+    path: '**',
+    loadComponent: () => {
+      return import('./module/not-found/not-found').then((m) => m.NotFound);
     },
   },
 ];

@@ -1,0 +1,64 @@
+<app-layout >
+  <div class="d-flex justify-content-center mt-3">
+    <app-ticket-cards-header [name]="'Pending'" [ticketCount]="'5'" [cardColor]="'card-blue'" />
+    <app-ticket-cards-header [name]="'Resolved'" [ticketCount]="'3'" [cardColor]="'card-yellow'" />
+    <app-ticket-cards-header [name]="'Closed'" [ticketCount]="'2'" [cardColor]="'card-green'" />
+    <app-ticket-cards-header [name]="'Failed'" [ticketCount]="'1'" [cardColor]="'card-red'" />
+  </div>
+  <hr />
+  <div class="d-flex justify-content-between">
+    <h5>Priority</h5>
+    <span>See All ></span>
+  </div>
+  <div class="d-flex mt-3">
+    <app-ticket-card
+      [title]="'Server Down'"
+      [client]="'DOT'"
+      [priority]="'Very High'"
+      [failingDate]="'March 3, 2026'"
+      [ticketNumber]="'DOT-1'"
+    />
+    <app-ticket-card
+      [title]="'Server Down'"
+      [client]="'DOT'"
+      [priority]="'Medium'"
+      [failingDate]="'March 3, 2026'"
+      [ticketNumber]="'DOT-1'"
+    />
+    <app-ticket-card
+      [title]="'Server Down'"
+      [client]="'DOT'"
+      [priority]="'High'"
+      [failingDate]="'March 3, 2026'"
+      [ticketNumber]="'DOT-1'"
+    />
+    <app-ticket-card
+      [title]="'Server Down'"
+      [client]="'DOT'"
+      [priority]="'Low'"
+      [failingDate]="'March 3, 2026'"
+      [ticketNumber]="'DOT-1'"
+    />
+  </div>
+  <hr />
+  <div class="d-flex justify-content-between">
+    <h5>Less Priority</h5>
+    <span>See All ></span>
+  </div>
+  <div class="d-flex mt-3">
+    <app-ticket-card
+      [title]="'Server Down'"
+      [client]="'DOT'"
+      [priority]="'Low'"
+      [failingDate]="'March 3, 2026'"
+      [ticketNumber]="'DOT-1'"
+    />
+    <app-ticket-card
+      [title]="'Server Down'"
+      [client]="'DOT'"
+      [priority]="'Low'"
+      [failingDate]="'March 3, 2026'"
+      [ticketNumber]="'DOT-1'"
+    />
+  </div>
+</app-layout>

@@ -1,2 +1,17 @@
-<!-- <app-consultant-home/> -->
-<app-help-desk-home />
+@switch (user_role) {
+  @case ('Admin') {
+    <app-admin-home />
+  }
+  @case ('Helpdesk') {
+    <app-help-desk-home />
+  }
+  @case ('Consultant') {
+    <app-consultant-home />
+  }
+  @case ('Client') {
+    <app-client-home />
+  }
+  @default {
+    <p>Unknown user group</p>
+  }
+}

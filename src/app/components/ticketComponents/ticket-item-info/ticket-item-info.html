@@ -1,0 +1,114 @@
+<div class="ticket-container" appPriortyBorderTopColor [priority]="priority()">
+  <div class="h5">
+    <div class="d-flex justify-content-between">
+      <div appTitleTextColor [priority]="priority()">
+        <span class="fw-bold">Ticket Code :</span>
+        <span>{{ ticketCode() }}</span>
+      </div>
+      <div>
+        <div class="nav-item dropdown">
+          <span class="" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-three-dots-vertical"></i>
+          </span>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li>
+              <app-modal-button
+                [modalId]="'escalate'"
+                [btnName]="'Escalate'"
+                [btnIcon]="''"
+                [btnStyle]="'btn-select'"
+              />
+            </li>
+            <li><a class="dropdown-item" href="#">Closed</a></li>
+            <li><a class="dropdown-item" href="#">Cancel</a></li>
+          </ul>
+        </div>
+        <div>
+          <app-modal-form [modalId]="'escalate'" [title]="'Escalate'">
+            <app-escalate />
+          </app-modal-form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div class="row m-0 p-0">
+    <div class="col-6 p-0 m-0">
+      <div>
+        <span class="fw-bold">Client : </span>
+        <span> {{ client() }}</span>
+      </div>
+      <div>
+        <span class="fw-bold">Created By : </span>
+        <span>{{ createdBy() }} </span>
+      </div>
+      <div>
+        <span class="fw-bold">Created Date :</span>
+        <span> {{ createdDate() }}</span>
+      </div>
+      <div>
+        <span class="fw-bold">Category :</span>
+        <span> {{ category() }}</span>
+      </div>
+      <div>
+        <span class="fw-bold">Nature of Problem : </span>
+        <span>{{ natureOfProblem() }}</span>
+      </div>
+      <div>
+        <span class="fw-bold">Classification : </span>
+        <span class=""> {{ classification() }} </span>
+      </div>
+    </div>
+    <div class="col-6 p-0 m-0">
+      <div class="d-flex justify-content-between">
+        <div>
+          <span class="fw-bold">Priority : </span>
+          <span appPriorityTextColor [priority]="priority()">
+            <i class="bi bi-circle-fill"></i> {{ priority() }}</span
+          >
+        </div>
+      </div>
+      <div>
+        <span class="fw-bold">Status : </span>
+        <span> {{ status() }} </span>
+      </div>
+      <div>
+        <span class="fw-bold">Assigned To : </span>
+        <span> {{ assignedTo() }} </span>
+      </div>
+      <div>
+        <span class="fw-bold">Response Time :</span>
+        <span> {{ responseTime() }}</span>
+      </div>
+      <div>
+        <span class="fw-bold">Resolution Time :</span>
+        <span> {{ resolutionTime() }}</span>
+      </div>
+      <div>
+        <span class="fw-bold">Due Date :</span>
+        <span> {{ dueDate() }}</span>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div>
+    <div>
+      <span class="fw-bold">Title : </span>
+      <div class="bg-light p-3 rounded">
+        <span class="fw-bold">{{ title() }} </span>
+      </div>
+    </div>
+    <div>
+      <span class="fw-bold">Description :</span>
+      <div class="bg-light p-3 rounded">
+        <p>
+          {{ description() }}
+        </p>
+      </div>
+      <div>
+        <span class="fw-bold">Attachment : </span>
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+</div>

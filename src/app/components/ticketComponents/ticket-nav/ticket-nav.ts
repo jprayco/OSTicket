@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { TicketNavItem } from "../ticket-nav-item/ticket-nav-item";
 
 @Component({
@@ -8,5 +8,5 @@ import { TicketNavItem } from "../ticket-nav-item/ticket-nav-item";
   styleUrl: './ticket-nav.scss',
 })
 export class TicketNav {
-
+  currentPage = input('');
 }

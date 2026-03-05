@@ -27,11 +27,11 @@
             data-bs-toggle="dropdown"
             aria-expanded="false"
           >
-            Username
+            {{username}}
           </a>
           <ul class="dropdown-menu dropdown-menu-lg-end">
             <li><a class="dropdown-item" href="#">Settings</a></li>
-            <li><a class="dropdown-item" href="#">Sign out</a></li>
+            <li><a class="dropdown-item" (click)="logout()">Sign out</a></li>
           </ul>
         </li>
       </ul>

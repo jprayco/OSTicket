@@ -1,0 +1,19 @@
+<div
+  class="modal fade"
+  id="{{ modalId() }}"
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="text-center mt-3">
+        <h1 class="fs-5" id="exampleModalLabel">{{ title() }}</h1>
+      </div>
+      <hr />
+      <div class="modal-body">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+</div>

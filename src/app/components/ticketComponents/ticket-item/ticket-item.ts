@@ -1,10 +1,14 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { TicketCard } from '../ticket-card/ticket-card';
 import { NgClass } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PriortyBorderTopColor } from "../../../directives/priorty-border-top-color";
+import { PriorityTextColor } from "../../../directives/priority-text-color";
+import { TitleTextColor } from "../../../directives/title-text-color";
 
 @Component({
   selector: 'app-ticket-item',
-  imports: [TicketCard, NgClass],
+  imports: [TicketCard, NgClass, RouterLink, PriortyBorderTopColor, PriorityTextColor, TitleTextColor],
   templateUrl: './ticket-item.html',
   styleUrl: './ticket-item.scss',
 })
@@ -17,43 +21,11 @@ export class TicketItem {
   ticketClass = input('Incident');
   ticketStatus = input('Open');
   ticketDescription = input('Open');
+  route = inject(ActivatedRoute);
+  ticketId = '';
 
-  setPriorityColor(): string {
-    switch (this.priority()) {
-      case 'Low':
-        return 'text-success';
-      case 'Medium':
-        return 'text-warning';
-      case 'High':
-        return 'text-danger';
-      case 'Very High':
-        return 'text-danger';
-      default:
-        return 'text-secondary';
-    }
+  ngOnInit() {
+    this.ticketId = this.route.snapshot.params['id'];
   }
 
-    setPriorityColorTitle(): string {
-    switch (this.priority()) {
-      case 'Very High':
-        return 'text-danger';
-      default:
-        return 'text-dark';
-    }
-  }
-
-    setPriorityColorBorder(): string {
-    switch (this.priority()) {
-      case 'Low':
-        return 'border-top-green';
-      case 'Medium':
-        return 'border-top-yellow';
-      case 'High':
-        return 'border-top-red';
-      case 'Very High':
-        return 'border-top-very-red';
-      default:
-        return 'border-top-green';
-    }
-  }
 }

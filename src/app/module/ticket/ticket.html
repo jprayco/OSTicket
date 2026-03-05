@@ -1,11 +1,6 @@
 <app-layout>
-  <app-ticket-nav />
-  <div class="d-flex justify-content-end my-3">
-    <div class="col-3 d-flex">
-      <button class="btn btn-light mx-1 col-4"><i class="bi bi-funnel"></i> Filter</button>
-      <input class="form-control" placeholder="search" type="search" />
-    </div>
-  </div>
+  <app-ticket-nav [currentPage]="'ticket'"/>
+  <app-action-nav />
   <app-ticket-item
     [priority]="'Low'"
     [ticketStatus]="'Open'"
@@ -21,7 +16,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-2'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
@@ -32,7 +27,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-3'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
@@ -42,7 +37,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-4'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
@@ -52,7 +47,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-5'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
@@ -62,7 +57,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-6'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
@@ -72,7 +67,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-7'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
@@ -82,7 +77,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-8'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
@@ -92,7 +87,7 @@
     [ticketStatus]="'Open'"
     [client]="'DOT'"
     [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
+    [ticketNumber]="'DOT-9'"
     [failingDate]="'March 3, 2026'"
     [title]="'Server Down'"
     [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"

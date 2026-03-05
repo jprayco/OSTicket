@@ -1,0 +1,75 @@
+<form>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="exampleInputEmail1" class="">Client : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <select name="" id="" class="form-control">
+        <option value="">--</option>
+        @for (client of clients(); track $index) {
+          <option [value]="client.id">{{ client.companyName }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="exampleInputEmail1" class="">Category : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <select name="" id="" class="form-control">
+        <option value="">--</option>
+        @for (category of categories(); track $index) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="exampleInputEmail1" class="">Nature of Problem : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <select name="" id="" class="form-control">
+        <option value="">--</option>
+        @for (NoP of natureOfProblems(); track $index) {
+          <option [value]="NoP.id">{{ NoP.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="exampleInputEmail1" class="">Classification : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <select name="" id="" class="form-control">
+        <option value="">--</option>
+        @for (classification of classifications(); track $index) {
+          <option [value]="classification.id">{{ classification.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="mb-1">
+    <label for="exampleInputEmail1" class="">Title :</label>
+    <div>
+      <input class="form-control bg-light" type="text" placeholder="" />
+    </div>
+  </div>
+  <div class="mb-1">
+    <label for="exampleInputPassword1" class="">Description : </label>
+    <div>
+      <textarea name="" id="" class="form-control bg-light"> </textarea>
+    </div>
+  </div>
+  <app-create-attachment />
+  <div class="d-flex justify-content-end">
+    <div>
+      <button type="submit" class="btn btn-primary mx-2">Create</button>
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">
+        Cancel
+      </button>
+    </div>
+  </div>
+</form>
