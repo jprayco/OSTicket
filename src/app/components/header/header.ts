@@ -13,7 +13,7 @@ export class Header {
   private keycloak = inject(Keycloak); // ← inject directly, no custom service needed
 
   get username(): string {
-    return this.keycloak.tokenParsed?.['preferred_username'] ?? 'Guest';
+    return this.keycloak.tokenParsed?.['name'] ?? 'Guest';
   }
 
   pathToPageName: Record<string, string> = {

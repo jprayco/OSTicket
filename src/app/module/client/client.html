@@ -1,5 +1,5 @@
 <app-layout>
-  <app-action-nav />
+  <app-action-nav [form]="form" (submit)="onSubmit()" />
   <table class="table">
     <thead>
       <tr>
@@ -10,26 +10,33 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <th scope="row">DOT</th>
-        <td>Department of Tourism</td>
-        <td>January 24, 2025 - January 24, 2026</td>
-        <td><button class="btn btn-primary">View</button></td>
-      </tr>
-      <tr>
-        <th scope="row">DOT</th>
-        <td>Department of Tourism</td>
-        <td>January 24, 2025 - January 24, 2026</td>
-        <td><button class="btn btn-primary">View</button></td>
-      </tr>
-      <tr>
-        <th scope="row">DOT</th>
-        <td>Department of Tourism</td>
-        <td>January 24, 2025 - January 24, 2026</td>
-        <td><button class="btn btn-primary">View</button></td>
-      </tr>
+      @for (client of clients(); track $index) {
+        <tr>
+          <th scope="row">{{ client.companyCode }}</th>
+          <td>{{ client.companyName }}</td>
+          <td>{{ client.contractStart | date:'MMM d, y'}} - {{ client.contractEnd | date:'MMMM d, y'}}</td>
+          <td><button class="btn btn-primary">View</button></td>
+        </tr>
+      }
     </tbody>
   </table>
+  @if (successMessage()) {
+    <app-alert
+      [message]="successMessage()"
+      type="success"
+      title="Success"
+      (dismiss)="successMessage.set('')"
+    />
+  }
+
+  @if (errorMessage()) {
+    <app-alert
+      [message]="errorMessage()"
+      type="danger"
+      title="Error"
+      (dismiss)="errorMessage.set('')"
+    />
+  }
   <nav aria-label="Page navigation example" class="d-flex justify-content-end">
     <ul class="pagination">
       <li class="page-item"><a class="page-link" href="#">Previous</a></li>
