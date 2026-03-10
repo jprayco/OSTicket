@@ -2,13 +2,20 @@ import { Component, inject, input } from '@angular/core';
 import { TicketCard } from '../ticket-card/ticket-card';
 import { NgClass } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { PriortyBorderTopColor } from "../../../directives/priorty-border-top-color";
-import { PriorityTextColor } from "../../../directives/priority-text-color";
-import { TitleTextColor } from "../../../directives/title-text-color";
+import { PriortyBorderTopColor } from '../../../directives/priorty-border-top-color';
+import { PriorityTextColor } from '../../../directives/priority-text-color';
+import { TitleTextColor } from '../../../directives/title-text-color';
 
 @Component({
   selector: 'app-ticket-item',
-  imports: [TicketCard, NgClass, RouterLink, PriortyBorderTopColor, PriorityTextColor, TitleTextColor],
+  imports: [
+    TicketCard,
+    NgClass,
+    RouterLink,
+    PriortyBorderTopColor,
+    PriorityTextColor,
+    TitleTextColor,
+  ],
   templateUrl: './ticket-item.html',
   styleUrl: './ticket-item.scss',
 })
@@ -21,12 +28,11 @@ export class TicketItem {
   ticketClass = input('Incident');
   ticketStatus = input('Open');
   ticketDescription = input('Open');
-    createdBy = input('John Doe');
+  createdBy = input('John Doe');
   route = inject(ActivatedRoute);
   ticketId = '';
 
   ngOnInit() {
     this.ticketId = this.route.snapshot.params['id'];
   }
-
 }
