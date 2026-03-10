@@ -1,0 +1,16 @@
+.parent-container{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+.spinner-container{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #9b9b9b;
+    opacity: 0.5;
+    height: 100vh;
+    z-index: 10;
+}

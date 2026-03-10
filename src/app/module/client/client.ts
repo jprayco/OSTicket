@@ -6,13 +6,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Alert } from '../../components/alert/alert';
 import { closeModal } from '../../service/util/close-modal.util';
-import { fetchData } from '../../service/util/fetch-data.util';
-{
-}
+import { Pagination } from "../../components/pagination/pagination";
+import { Loading } from "../../components/loading/loading";
 
 @Component({
   selector: 'app-client',
-  imports: [Layout, ActionNav, ReactiveFormsModule, CommonModule, Alert],
+  imports: [Layout, ActionNav, ReactiveFormsModule, CommonModule, Alert, Pagination, Loading],
   templateUrl: './client.html',
   styleUrl: './client.scss',
 })
@@ -23,6 +22,11 @@ export class Client {
 
   successMessage = signal('');
   errorMessage = signal('');
+  currentPage = signal(0);
+  pageSize = signal(10);
+  totalElements = signal(0);
+  hasNextPage = signal(false);
+  isloading = signal(false);
 
   form = this.fb.group({
     companyCode: ['', [Validators.required, Validators.minLength(3)]],
@@ -32,7 +36,24 @@ export class Client {
   });
 
   ngOnInit(): void {
-    fetchData(this.clientService.getClients(), this.clients);
+    this.loadClients();
+  }
+
+  loadClients(): void {
+    this.clientService.getClientPaginated(this.currentPage(), this.pageSize()).subscribe({
+      next: (res) => {
+        this.clients.set(res.results);
+        this.totalElements.set(res.totalElements);
+        this.hasNextPage.set(res.hasNextPage);
+        console.log(res);
+      },
+      error: (err) => console.error(err),
+    });
+  }
+
+  goToPage(page: number): void {
+    this.currentPage.set(page);
+    this.loadClients();
   }
 
   onSubmit() {
@@ -41,13 +62,14 @@ export class Client {
       this.form.markAllAsTouched();
       return;
     }
-
+    this.isloading.set(true);
+    closeModal('add-client');
     this.clientService.createClient(this.form.value).subscribe({
       next: (res) => {
         this.successMessage.set('Client created successfully!');
         this.form.reset();
-        fetchData(this.clientService.getClients(), this.clients);
-        closeModal('add-client');
+        this.loadClients(); 
+        this.isloading.set(false);
       },
       error: (err) => {
         this.errorMessage.set('Failed to create client. Please try again.');

@@ -1,4 +1,7 @@
 <app-layout>
+  @if (isloading()) {
+    <app-loading />
+  }
   <app-action-nav [form]="form" (submit)="onSubmit()" />
   <table class="table">
     <thead>
@@ -14,7 +17,10 @@
         <tr>
           <th scope="row">{{ client.companyCode }}</th>
           <td>{{ client.companyName }}</td>
-          <td>{{ client.contractStart | date:'MMM d, y'}} - {{ client.contractEnd | date:'MMMM d, y'}}</td>
+          <td>
+            {{ client.contractStart | date: 'MMM d, y' }} -
+            {{ client.contractEnd | date: 'MMMM d, y' }}
+          </td>
           <td><button class="btn btn-primary">View</button></td>
         </tr>
       }
@@ -37,13 +43,11 @@
       (dismiss)="errorMessage.set('')"
     />
   }
-  <nav aria-label="Page navigation example" class="d-flex justify-content-end">
-    <ul class="pagination">
-      <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-      <li class="page-item"><a class="page-link" href="#">1</a></li>
-      <li class="page-item"><a class="page-link" href="#">2</a></li>
-      <li class="page-item"><a class="page-link" href="#">3</a></li>
-      <li class="page-item"><a class="page-link" href="#">Next</a></li>
-    </ul>
-  </nav>
+  <app-pagination
+    [currentPage]="currentPage()"
+    [totalElements]="totalElements()"
+    [pageSize]="pageSize()"
+    [hasNextPage]="hasNextPage()"
+    (pageChange)="goToPage($event)"
+  />
 </app-layout>

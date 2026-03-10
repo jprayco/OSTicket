@@ -1,0 +1,16 @@
+  <nav aria-label="Page navigation example" class="d-flex justify-content-end">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="currentPage() === 0">
+        <a class="page-link" (click)="prevPage()" style="cursor: pointer">Previous</a>
+      </li>
+      @for (page of pages(); track page) {
+        <li class="page-item" [class.active]="page === currentPage()">
+          <a class="page-link" (click)="goToPage(page)" style="cursor: pointer">{{ page + 1 }}</a>
+        </li>
+      }
+
+      <li class="page-item" [class.disabled]="!hasNextPage()">
+        <a class="page-link" (click)="nextPage()" style="cursor: pointer">Next</a>
+      </li>
+    </ul>
+  </nav>
