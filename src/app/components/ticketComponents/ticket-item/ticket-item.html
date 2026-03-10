@@ -32,11 +32,11 @@
           <small class=""> Classification : {{ ticketClass() }} </small>
         </div>
         <div>
-          <small>Created By : John Doe</small>
+          <small>Created By : {{createdBy()}}</small>
         </div>
       </div>
     </div>
-    <div class="fw-bold h5" appTitleTextColor [priority]="priority()">{{ title() }}</div>
+    <div class="fw-bold h5" appTitleTextColor [priority]="priority()">Title : {{ title() }}</div>
     <div class="bg-light rounded p-2">
       {{ ticketDescription() }}
     </div>

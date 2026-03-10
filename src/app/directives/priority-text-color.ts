@@ -9,10 +9,10 @@ export class PriorityTextColor {
 
   stylesEffect = effect(() => {
     const colors: Record<string, string> = {
-      'Low': '#198754',
-      'Medium': '#ffc107',
-      'High': '#dc3545',
-      'Very High': '#fd0019',
+      'LOW': '#198754',
+      'MEDIUM': '#ffc107',
+      'HIGH': '#dc3545',
+      'VERY HIGH': '#fd0019',
     };
 
     const color = colors[this.priority()] ?? '#198754';

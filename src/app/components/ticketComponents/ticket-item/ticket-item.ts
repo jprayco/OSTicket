@@ -21,6 +21,7 @@ export class TicketItem {
   ticketClass = input('Incident');
   ticketStatus = input('Open');
   ticketDescription = input('Open');
+    createdBy = input('John Doe');
   route = inject(ActivatedRoute);
   ticketId = '';
 
