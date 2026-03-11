@@ -44,7 +44,7 @@
       </div>
       <div>
         <span class="fw-bold">Created Date :</span>
-        <span> {{ createdDate() }}</span>
+        <span> {{ createdDate() | date: 'MMM d, y' }}</span>
       </div>
       <div>
         <span class="fw-bold">Category :</span>

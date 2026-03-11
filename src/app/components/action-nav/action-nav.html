@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-end my-3">
   <div class="d-flex">
-    @if (isClient()) {
+    @if (isCurrentPageClient()) {
       <app-modal-button
         [modalId]="'add-client'"
         [btnName]="'Add Client'"
@@ -8,18 +8,20 @@
         [btnStyle]="'btn btn-primary'"
       />
       <app-modal-form [modalId]="'add-client'" [title]="'Add Client'">
-        <app-client-form [form]="form()" (submit)="submit" />
+        <app-client-form [form]="form()" (submit)="(submit)" />
       </app-modal-form>
     } @else {
-      <app-modal-button
-        [modalId]="'create'"
-        [btnName]="'Create'"
-        [btnIcon]="'bi bi-plus'"
-        [btnStyle]="'btn btn-primary'"
-      />
-      <app-modal-form [modalId]="'create'" [title]="'Create Ticket'">
-        <app-ticket-form />
-      </app-modal-form>
+      @if (hasAccess(has_create_ticket_roles)) {
+        <app-modal-button
+          [modalId]="'create-ticket'"
+          [btnName]="'Create'"
+          [btnIcon]="'bi bi-plus'"
+          [btnStyle]="'btn btn-primary'"
+        />
+        <app-modal-form [modalId]="'create-ticket'" [title]="'Create Ticket'">
+          <app-ticket-form [form]="form()" (submit)="(submit)" />
+        </app-modal-form>
+      }
     }
     <app-modal-button
       [modalId]="'filter'"
@@ -27,8 +29,7 @@
       [btnIcon]="'bi bi-funnel'"
       [btnStyle]="'btn btn-light mx-1'"
     />
+    <app-modal-form [modalId]="'filter'" [title]="'Filter'"> Filter </app-modal-form>
     <input class="input-border" placeholder="search" type="search" />
   </div>
 </div>
-
-<app-modal-form [modalId]="'filter'" [title]="'Filter'"> Filter </app-modal-form>

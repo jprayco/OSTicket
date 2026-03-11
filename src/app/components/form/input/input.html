@@ -3,6 +3,7 @@
   [formControl]="$any(form().get(name()))"
   [type]="type()"
   [class.is-invalid]="form().get(name())?.invalid && form().get(name())?.touched"
+  [value]="value()"
 />
 <div class="invalid-feedback">
   @if (form().get(name())?.errors?.['required']) {

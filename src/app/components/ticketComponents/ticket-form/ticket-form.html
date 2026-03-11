@@ -1,66 +1,76 @@
-<form>
+<form [formGroup]="form()" (ngSubmit)="submit.emit()">
   <div class="m-0 p-0 mb-1 row">
     <div class="col-4 p-0 m-0">
-      <label for="exampleInputEmail1" class="">Client : </label>
+      <label for="company" class="">Client : </label>
     </div>
     <div class="col-8 p-0 m-0">
-      <select name="" id="" class="form-control">
-        <option value="">--</option>
-        @for (client of clients(); track $index) {
-          <option [value]="client.id">{{ client.companyName }}</option>
-        }
-      </select>
+      @if (isClient()) {
+        <app-input
+          aria-disabled="true"
+          [form]="form()"
+          name="company"
+          label="Company"
+          [value]="clients().find(c => c.companyCode === user_group)?.companyName || ''"
+        />
+      } @else {
+        <app-select [form]="form()" name="company" label="Client">
+          <option value="" disabled selected>--</option>
+          @for (client of clients(); track $index) {
+            <option [value]="client.id">{{ client.companyName }}</option>
+          }
+        </app-select>
+      }
     </div>
   </div>
   <div class="m-0 p-0 mb-1 row">
     <div class="col-4 p-0 m-0">
-      <label for="exampleInputEmail1" class="">Category : </label>
+      <label for="category" class="">Category : </label>
     </div>
     <div class="col-8 p-0 m-0">
-      <select name="" id="" class="form-control">
-        <option value="">--</option>
+      <app-select [form]="form()" name="category" label="Category">
+        <option value="" disabled selected>--</option>
         @for (category of categories(); track $index) {
           <option [value]="category.id">{{ category.name }}</option>
         }
-      </select>
+      </app-select>
     </div>
   </div>
   <div class="m-0 p-0 mb-1 row">
     <div class="col-4 p-0 m-0">
-      <label for="exampleInputEmail1" class="">Nature of Problem : </label>
+      <label for="natureOfProblems" class="">Nature of Problem : </label>
     </div>
     <div class="col-8 p-0 m-0">
-      <select name="" id="" class="form-control">
-        <option value="">--</option>
+      <app-select [form]="form()" name="natureOfProblems" label="Nature Of Problems">
+        <option value="" disabled selected>--</option>
         @for (NoP of natureOfProblems(); track $index) {
           <option [value]="NoP.id">{{ NoP.name }}</option>
         }
-      </select>
+      </app-select>
     </div>
   </div>
   <div class="m-0 p-0 mb-1 row">
     <div class="col-4 p-0 m-0">
-      <label for="exampleInputEmail1" class="">Classification : </label>
+      <label for="classification" class="">Classification : </label>
     </div>
     <div class="col-8 p-0 m-0">
-      <select name="" id="" class="form-control">
-        <option value="">--</option>
+      <app-select [form]="form()" name="classification" label="Classifications">
+        <option value="" disabled selected>--</option>
         @for (classification of classifications(); track $index) {
           <option [value]="classification.id">{{ classification.name }}</option>
         }
-      </select>
+      </app-select>
     </div>
   </div>
   <div class="mb-1">
-    <label for="exampleInputEmail1" class="">Title :</label>
+    <label for="title" class="">Title :</label>
     <div>
-      <input class="form-control bg-light" type="text" placeholder="" />
+      <app-input [form]="form()" name="title" label="Title" />
     </div>
   </div>
   <div class="mb-1">
-    <label for="exampleInputPassword1" class="">Description : </label>
+    <label for="description" class="">Description : </label>
     <div>
-      <textarea name="" id="" class="form-control bg-light"> </textarea>
+      <app-text-area [form]="form()" name="description" label="Description"> </app-text-area>
     </div>
   </div>
   <app-create-attachment />

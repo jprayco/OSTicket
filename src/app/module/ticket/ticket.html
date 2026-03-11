@@ -1,8 +1,12 @@
 <app-layout>
+  @if (isloading()) {
+    <app-loading />
+  }
   <app-ticket-nav [currentPage]="'ticket'" />
-  <!-- <app-action-nav /> -->
+  <app-action-nav [form]="form" (submit)="onSubmit()" />
   @for (ticket of tickets(); track $index) {
     <app-ticket-item
+      [ticketId]="ticket.id"
       [priority]="ticket.natureOfProblems.priority"
       [ticketStatus]="ticket.status"
       [client]="ticket.company.companyCode"
@@ -12,6 +16,7 @@
       [title]="ticket.title"
       [ticketDescription]="ticket.description"
       [createdBy]="ticket.createdBy.name"
+      [createdDate]="ticket.createdDate"
     />
   }
   <app-pagination

@@ -12,4 +12,5 @@ export class Input {
   name = input.required<string>();
   label = input<string>('');
   type = input<string>('text');
+  value = input<string>();
 }

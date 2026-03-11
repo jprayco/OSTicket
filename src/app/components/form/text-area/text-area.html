@@ -1,0 +1,15 @@
+<textarea
+  class="form-control"
+  [formControl]="$any(form().get(name()))"
+  [class.is-invalid]="form().get(name())?.invalid && form().get(name())?.touched"
+>
+<ng-content></ng-content>
+</textarea>
+<div class="invalid-feedback">
+  @if (form().get(name())?.errors?.['required']) {
+    <span>{{ label() || name() }} is required.</span>
+  }
+  @if (form().get(name())?.errors?.['minlength']) {
+    <span>Minimum {{ form().get(name())?.errors?.['minlength'].requiredLength }} characters.</span>
+  }
+</div>

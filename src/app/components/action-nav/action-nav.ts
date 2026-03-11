@@ -5,6 +5,7 @@ import { TicketForm } from '../ticketComponents/ticket-form/ticket-form';
 import { Router } from '@angular/router';
 import { ClientForm } from '../clientComponents/client-form/client-form';
 import { FormGroup } from '@angular/forms';
+import Keycloak from 'keycloak-js';
 
 @Component({
   selector: 'app-action-nav',
@@ -14,16 +15,25 @@ import { FormGroup } from '@angular/forms';
 })
 export class ActionNav {
   router = inject(Router);
+  private keycloak = inject(Keycloak);
   currentPage = this.router.url;
+
+  user_roles: string[] = this.keycloak.tokenParsed?.['resource_access']?.['web']?.['roles'] ?? [];
 
   form = input.required<FormGroup>();
   submit = output();
 
-  isClient() {
+  has_create_ticket_roles = ['Helpdesk', 'Client'];
+
+  isCurrentPageClient() {
     if (this.currentPage === '/client') {
       return true;
     } else {
       return false;
     }
+  }
+
+  hasAccess(allowedRoles: string[]): boolean {
+    return this.user_roles.some((role) => allowedRoles.includes(role));
   }
 }

@@ -3,7 +3,7 @@
     class="ticket-card"
     appPriortyBorderTopColor
     [priority]="priority()"
-    [routerLink]="['/ticket', ticketNumber()]"
+    [routerLink]="['/ticket', ticketId()]"
   >
     <div class="d-flex justify-content-between">
       <small appPriorityTextColor [priority]="priority()"
@@ -18,7 +18,7 @@
           <small>Ticket Code : {{ ticketNumber() }}</small>
         </div>
         <div>
-          <small>Created Date : {{ failingDate() }}</small>
+          <small>Created Date : {{ createdDate() | date: 'MMM d, y'  }}</small>
         </div>
         <div>
           <small>Failing Date : {{ failingDate() }}</small>
