@@ -1,92 +1,95 @@
-  <app-layout>
-    <div class="row m-0 p-0 mt-3">
-      <div class="col-8">
-        <app-ticket-item-info
-          [ticketCode]="ticket()?.ticketCode"
-          [client]="ticket()?.company.companyCode"
-          [createdBy]="ticket()?.createdBy.name"
-          [createdDate]="ticket()?.createdDate"
-          [category]="ticket()?.category.name"
-          [natureOfProblem]="ticket()?.natureOfProblems.name"
-          [classification]="ticket()?.classification.name"
-          [priority]="ticket()?.natureOfProblems.priority"
-          [status]="ticket()?.status"
-          [assignedTo]="'Not Assigned'"
-          [responseTime]="''"
-          [resolutionTime]="''"
-          [dueDate]="''"
-          [title]="ticket()?.title"
-          [description]="ticket()?.description"
-        >
-          <app-ticket-attachment [filename]="'Server Down.pdf'" />
-        </app-ticket-item-info>
-        <hr />
-        <div class="mt-3 d-flex justify-content-between">
-          <div>Comments</div>
-          <div>
-            @if (status() === 'Open') {
-              <app-modal-button
-                [modalId]="'acknowledge'"
-                [btnName]="'Acknowledge'"
-                [btnIcon]="'bi bi-check2-circle'"
-                [btnStyle]="'btn btn-primary'"
-              />
-            } @else {
-              <app-modal-button
-                [modalId]="'add-comment'"
-                [btnName]="'Add Comment'"
-                [btnIcon]="'bi bi-chat me-2'"
-                [btnStyle]="'btn btn-primary'"
-              />
-            }
-          </div>
-        </div>
-        <app-modal-form [modalId]="'add-comment'" [title]="'Add Comment'">
-          <app-create-comment />
-        </app-modal-form>
-        <app-modal-form [modalId]="'acknowledge'" [title]="'Acknowledge'">
-          <app-acknowledge />
-        </app-modal-form>
-        <app-ticket-item-comment
-          [username]="'Linda Walker'"
-          [createdDate]="'Febraury 27, 2026'"
-          [ticketTag]="'Acknowledge'"
-          [description]="'The quick brown fox jumps over the lazy dog'"
-          [note]="'Internal Note'"
-        >
-          <app-ticket-attachment [filename]="'Resolution.pdf'" />
-        </app-ticket-item-comment>
-      </div>
-      <div class="col-4 p-0 m-0">
-        <div class="border rounded p-3">
-          <div>Ticket Activity</div>
-          <hr />
-          @for (log of ticketLogs(); track $index) {
-            <app-ticket-item-activity
-              [date]="log.createdDate"
-              [descripton]="log.message"
+<app-layout>
+  <div class="row m-0 p-0 mt-3">
+    <div class="col-8">
+      <app-ticket-item-info
+        [ticketCode]="ticket()?.ticketCode"
+        [client]="ticket()?.company.companyCode"
+        [createdBy]="ticket()?.createdBy.name"
+        [createdDate]="ticket()?.createdDate"
+        [category]="ticket()?.category.name"
+        [natureOfProblem]="ticket()?.natureOfProblems.name"
+        [classification]="ticket()?.classification.name"
+        [priority]="ticket()?.natureOfProblems.priority"
+        [status]="ticket()?.status"
+        [assignedTo]="'Not Assigned'"
+        [responseTime]="''"
+        [resolutionTime]="''"
+        [dueDate]="''"
+        [title]="ticket()?.title"
+        [description]="ticket()?.description"
+      >
+        <app-ticket-attachment [filename]="'Server Down.pdf'" />
+      </app-ticket-item-info>
+      <hr />
+      <div class="mt-3 d-flex justify-content-between">
+        <div>Comments</div>
+        <div>
+          @if (status() === 'Open') {
+            <app-modal-button
+              [modalId]="'acknowledge'"
+              [btnName]="'Acknowledge'"
+              [btnIcon]="'bi bi-check2-circle'"
+              [btnStyle]="'btn btn-primary'"
+            />
+          } @else {
+            <app-modal-button
+              [modalId]="'add-comment'"
+              [btnName]="'Add Comment'"
+              [btnIcon]="'bi bi-chat me-2'"
+              [btnStyle]="'btn btn-primary'"
             />
           }
         </div>
-        <div class="border my-3 rounded p-3">
-          <div class="mt-3 d-flex justify-content-between">
-            <div>Ticket Mailing List</div>
-            <div>
-              <app-modal-button
-                [modalId]="'add-mailing'"
-                [btnName]="'Add'"
-                [btnIcon]="'bi bi-envelope-plus-fill me-2'"
-                [btnStyle]="'btn btn-primary'"
-              />
-              <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing List'">
-                <app-add-mailing />
-              </app-modal-form>
-            </div>
+      </div>
+      <app-modal-form [modalId]="'add-comment'" [title]="'Add Comment'">
+        <app-create-comment />
+      </app-modal-form>
+      <app-modal-form [modalId]="'acknowledge'" [title]="'Acknowledge'">
+        <app-acknowledge />
+      </app-modal-form>
+      <app-ticket-item-comment
+        [username]="'Linda Walker'"
+        [createdDate]="'Febraury 27, 2026'"
+        [ticketTag]="'Acknowledge'"
+        [description]="'The quick brown fox jumps over the lazy dog'"
+        [note]="'Internal Note'"
+      >
+        <app-ticket-attachment [filename]="'Resolution.pdf'" />
+      </app-ticket-item-comment>
+    </div>
+    <div class="col-4 p-0 m-0">
+      <div class="border rounded p-3">
+        <div>Ticket Activity</div>
+        <hr />
+        @for (log of ticketLogs(); track $index) {
+          <app-ticket-item-activity
+            [date]="log.createdDate"
+            [descripton]="log.message"
+            [name]="log.createdBy.name"
+          />
+        }
+      </div>
+      <div class="border my-3 rounded p-3">
+        <div class="mt-3 d-flex justify-content-between">
+          <div>Ticket Mailing List</div>
+          <div>
+            <app-modal-button
+              [modalId]="'add-mailing'"
+              [btnName]="'Add'"
+              [btnIcon]="'bi bi-envelope-plus-fill me-2'"
+              [btnStyle]="'btn btn-primary'"
+            />
+            <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing List'">
+              <app-add-mailing />
+            </app-modal-form>
           </div>
-          <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing'"></app-modal-form>
-          <hr />
-          <app-ticket-mailing-item [name]="'Linda Walker'" [email]="'linda.walker@abc-company.com'" />
         </div>
+        <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing'"></app-modal-form>
+        <hr />
+        @for (mailList of ticketMailList(); track $index) {
+          <app-ticket-mailing-item [name]="mailList.name" [email]="mailList.email" />
+        }
       </div>
     </div>
-  </app-layout>
+  </div>
+</app-layout>

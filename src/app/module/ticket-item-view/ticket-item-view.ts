@@ -14,6 +14,7 @@ import { AddMailing } from '../../components/ticketComponents/add-mailing/add-ma
 import { TicketService } from '../../service/api/ticket-service';
 import { ActivatedRoute } from '@angular/router';
 import { TicketLogs } from '../../service/api/ticket-logs';
+import { TicketMailList } from '../../service/api/ticket-mail-list';
 
 @Component({
   selector: 'app-ticket-item-view',
@@ -38,10 +39,12 @@ export class TicketItemView {
   status = input('Open');
 
   ticketService = inject(TicketService);
-  ticketLogService = inject(TicketLogs)
+  ticketLogService = inject(TicketLogs);
+  ticketMailListService = inject(TicketMailList);
   private route = inject(ActivatedRoute);
   ticket = signal<any>(null);
   ticketLogs = signal<any>(null);
+  ticketMailList = signal<any>(null);
   ticketId = signal<number>(0);
 
   ngOnInit(): void {
@@ -49,6 +52,7 @@ export class TicketItemView {
     this.ticketId.set(id);
     this.loadTicket(id);
     this.loadTicketLogs(id);
+    this.loadTicketMailList(id);
   }
 
   loadTicket(id: number): void {
@@ -68,6 +72,16 @@ export class TicketItemView {
         console.log('ticket 2', res);
       },
       error: (err) => console.error(err),
-    }); 
+    });
+  }
+
+  loadTicketMailList(id: number): void {
+    this.ticketMailListService.getTicketMailList(id).subscribe({
+      next: (res) => {
+        this.ticketMailList.set(res);
+        console.log('ticket 2', res);
+      },
+      error: (err) => console.error(err),
+    });
   }
 }
