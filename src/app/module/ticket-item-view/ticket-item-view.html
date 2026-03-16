@@ -18,7 +18,11 @@
         [title]="ticket()?.title"
         [description]="ticket()?.description"
       >
-        <app-ticket-attachment [filename]="'Server Down.pdf'" />
+        <div class="d-flex">
+          @for (attachment of ticket()?.attachments; track $index) {
+            <app-ticket-attachment [filename]="attachment.name" [url]="attachment.url" />
+          }
+        </div>
       </app-ticket-item-info>
       <hr />
       <div class="mt-3 d-flex justify-content-between">

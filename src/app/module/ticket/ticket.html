@@ -26,4 +26,10 @@
     [hasNextPage]="hasNextPage()"
     (pageChange)="goToPage($event)"
   />
+  @if (successMessage()) {
+    <app-alert [message]="successMessage()" type="success" />
+  }
+  @if (errorMessage()) {
+    <app-alert [message]="errorMessage()" type="error" />
+  }
 </app-layout>

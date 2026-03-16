@@ -1,10 +1,12 @@
 <div class="attachment">
   <div class="">
     <div class="text-center">
-      <i class="bi bi-filetype-pdf fs-1 text-danger"></i>
+      <a [href]="url()" target="_blank">
+        <i class="bi bi-filetype-pdf fs-1 text-danger"></i>
+      </a>
     </div>
     <div>
-      <span>{{filename()}}</span>
+      <span>{{ filename().length > 10 ? (filename() | slice: 0 : 10) + '...' : filename() }}</span>
     </div>
   </div>
 </div>

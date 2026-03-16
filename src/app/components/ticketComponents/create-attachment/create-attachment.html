@@ -1,7 +1,18 @@
 <div class="m-0 p-0 mb-3">
   <label for="exampleInputEmail1" class="">Attachment : </label>
-  <input class="form-control" type="file" placeholder="" />
-  <div>
-    <app-ticket-attachment filename="file.pdf"/>
+  <input
+    class="form-control"
+    type="file"
+    multiple
+    accept=".png,.jpg,.jpeg,.pdf"
+    (change)="onFileChange($event)"
+  />
+  @if (fileError()) {
+    <small class="text-danger">{{ fileError() }}</small>
+  }
+  <div class="px-3 mt-3">
+    @for (file of files(); track $index) {
+      <div><i class="bi bi-filetype-pdf fs-1 text-danger"></i> {{ file.name }}</div>
+    }
   </div>
 </div>

@@ -9,10 +9,11 @@ import { Pagination } from '../../components/pagination/pagination';
 import { Loading } from '../../components/loading/loading';
 import { closeModal } from '../../service/util/close-modal.util';
 import { Router } from '@angular/router';
+import { Alert } from "../../components/alert/alert";
 
 @Component({
   selector: 'app-ticket',
-  imports: [Layout, TicketItem, TicketNav, ActionNav, Pagination, Loading],
+  imports: [Layout, TicketItem, TicketNav, ActionNav, Pagination, Loading, Alert],
   templateUrl: './ticket.html',
   styleUrl: './ticket.scss',
 })
@@ -49,6 +50,7 @@ export class Ticket {
     classification: ['', Validators.required],
     title: ['', Validators.required],
     description: ['', Validators.required],
+    files: [[] as File[]],
   });
 
   ngOnInit(): void {
@@ -91,10 +93,14 @@ export class Ticket {
     };
 
     console.log('payload : ', payload);
+
+    const formData = new FormData();
+    formData.append('ticket', new Blob([JSON.stringify(payload)], { type: 'application/json' }), 'ticket');
+    (raw.files as File[]).forEach((file) => formData.append('files', file));
     this.isloading.set(true);
     closeModal('create-ticket');
 
-    this.ticketService.createTicket(payload).subscribe({
+    this.ticketService.createTicket(formData).subscribe({
       next: (res) => {
         this.successMessage.set('Ticket created successfully!');
         this.form.reset();
