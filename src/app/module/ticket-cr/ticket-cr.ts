@@ -6,7 +6,7 @@ import { ActionNav } from "../../components/action-nav/action-nav";
 
 @Component({
   selector: 'app-ticket-cr',
-  imports: [Layout, TicketNav, TicketItem, ActionNav],
+  imports: [Layout, TicketNav, TicketItem],
   templateUrl: './ticket-cr.html',
   styleUrl: './ticket-cr.scss',
 })

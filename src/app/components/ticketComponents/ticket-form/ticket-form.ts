@@ -16,7 +16,6 @@ import Keycloak from 'keycloak-js';
 @Component({
   selector: 'app-ticket-form',
   imports: [
-    TicketAttachment,
     CreateAttachment,
     Select,
     Input,

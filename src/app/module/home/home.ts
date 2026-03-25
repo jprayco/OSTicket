@@ -10,7 +10,7 @@ import { ClientHome } from "../../components/homeComponents/client-home/client-h
 
 @Component({
   selector: 'app-home',
-  imports: [Layout, TicketCards, TicketCard, ConsultantHome, HelpDeskHome, AdminHome, ClientHome],
+  imports: [ConsultantHome, HelpDeskHome, AdminHome, ClientHome],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

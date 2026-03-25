@@ -4,7 +4,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-create-attachment',
-  imports: [TicketAttachment, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './create-attachment.html',
   styleUrl: './create-attachment.scss',
 })

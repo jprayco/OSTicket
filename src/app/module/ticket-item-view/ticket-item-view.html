@@ -1,23 +1,7 @@
 <app-layout>
   <div class="row m-0 p-0 mt-3">
     <div class="col-8">
-      <app-ticket-item-info
-        [ticketCode]="ticket()?.ticketCode"
-        [client]="ticket()?.company.companyCode"
-        [createdBy]="ticket()?.createdBy.name"
-        [createdDate]="ticket()?.createdDate"
-        [category]="ticket()?.category.name"
-        [natureOfProblem]="ticket()?.natureOfProblems.name"
-        [classification]="ticket()?.classification.name"
-        [priority]="ticket()?.natureOfProblems.priority"
-        [status]="ticket()?.status"
-        [assignedTo]="'Not Assigned'"
-        [responseTime]="''"
-        [resolutionTime]="''"
-        [dueDate]="''"
-        [title]="ticket()?.title"
-        [description]="ticket()?.description"
-      >
+      <app-ticket-item-info [ticket]="ticket()">
         <div class="d-flex">
           @for (attachment of ticket()?.attachments; track $index) {
             <app-ticket-attachment [filename]="attachment.name" [url]="attachment.url" />
@@ -51,15 +35,11 @@
       <app-modal-form [modalId]="'acknowledge'" [title]="'Acknowledge'">
         <app-acknowledge />
       </app-modal-form>
-      <app-ticket-item-comment
-        [username]="'Linda Walker'"
-        [createdDate]="'Febraury 27, 2026'"
-        [ticketTag]="'Acknowledge'"
-        [description]="'The quick brown fox jumps over the lazy dog'"
-        [note]="'Internal Note'"
-      >
-        <app-ticket-attachment [filename]="'Resolution.pdf'" />
-      </app-ticket-item-comment>
+      @for (comment of comments(); track $index) {
+        <app-ticket-item-comment [comment]="comment">
+          <app-ticket-attachment [filename]="'Resolution.pdf'" />
+        </app-ticket-item-comment>
+      }
     </div>
     <div class="col-4 p-0 m-0">
       <div class="border rounded p-3">

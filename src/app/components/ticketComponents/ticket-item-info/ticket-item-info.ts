@@ -6,6 +6,8 @@ import { ModalButton } from '../../modal/modal-button/modal-button';
 import { ModalForm } from '../../modal/modal-form/modal-form';
 import { Escalate } from '../escalate/escalate';
 import { DatePipe } from '@angular/common';
+import { TicketResponseDTO } from '../../../model/api/TicketResponseDTO ';
+import { MinutesToDurationPipePipe } from '../../../pipe/minutes-to-duration-pipe-pipe';
 
 @Component({
   selector: 'app-ticket-item-info',
@@ -16,26 +18,12 @@ import { DatePipe } from '@angular/common';
     ModalButton,
     ModalForm,
     Escalate,
-    DatePipe
+    DatePipe,
+    MinutesToDurationPipePipe
   ],
   templateUrl: './ticket-item-info.html',
   styleUrl: './ticket-item-info.scss',
 })
 export class TicketItemInfo {
-  ticketId = input<number>();
-  ticketCode = input.required<string>();
-  priority = input.required<string>();
-  title = input.required<string>();
-  description = input.required<string>();
-  client = input.required<string>();
-  createdBy = input.required<string>();
-  createdDate = input.required<string>();
-  category = input.required<string>();
-  natureOfProblem = input.required<string>();
-  classification = input.required<string>();
-  status = input.required<string>(); // 👈 this was missing
-  assignedTo = input.required<string>();
-  responseTime = input.required<string>();
-  resolutionTime = input.required<string>();
-  dueDate = input.required<string>();
+  ticket = input.required<TicketResponseDTO | null>(); 
 }

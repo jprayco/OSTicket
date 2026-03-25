@@ -12,11 +12,13 @@
       [client]="ticket.company.companyCode"
       [ticketClass]="ticket.classification.name"
       [ticketNumber]="ticket.ticketCode"
-      [failingDate]="'March 3, 2026'"
+      [dueDate]="ticket.sla.dueDate"
+      [updatedDate]="ticket.updatedDate"
       [title]="ticket.title"
       [ticketDescription]="ticket.description"
       [createdBy]="ticket.createdBy.name"
       [createdDate]="ticket.createdDate"
+      [status]="ticket.sla.status"
     />
   }
   <app-pagination

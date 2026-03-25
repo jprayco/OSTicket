@@ -15,12 +15,14 @@ import { TicketService } from '../../service/api/ticket-service';
 import { ActivatedRoute } from '@angular/router';
 import { TicketLogs } from '../../service/api/ticket-logs';
 import { TicketMailList } from '../../service/api/ticket-mail-list';
+import { TicketResponseDTO } from '../../model/api/TicketResponseDTO ';
+import { CommentDTO } from '../../model/api/CommentDTO';
+import { CommentService } from '../../service/api/comment-service';
 
 @Component({
   selector: 'app-ticket-item-view',
   imports: [
     Layout,
-    NgClass,
     TicketItemInfo,
     TicketItemComment,
     TicketItemActivity,
@@ -41,11 +43,13 @@ export class TicketItemView {
   ticketService = inject(TicketService);
   ticketLogService = inject(TicketLogs);
   ticketMailListService = inject(TicketMailList);
+  commentService = inject(CommentService);
   private route = inject(ActivatedRoute);
-  ticket = signal<any>(null);
+  ticket = signal<TicketResponseDTO | null>(null);
   ticketLogs = signal<any>(null);
   ticketMailList = signal<any>(null);
   ticketId = signal<number>(0);
+  comments = signal<CommentDTO[]>([]);
 
   ngOnInit(): void {
     const id = this.route.snapshot.params['id'];
@@ -53,6 +57,7 @@ export class TicketItemView {
     this.loadTicket(id);
     this.loadTicketLogs(id);
     this.loadTicketMailList(id);
+    this.loadComments(id);
   }
 
   loadTicket(id: number): void {
@@ -80,6 +85,16 @@ export class TicketItemView {
       next: (res) => {
         this.ticketMailList.set(res);
         console.log('ticket 2', res);
+      },
+      error: (err) => console.error(err),
+    });
+  }
+
+  loadComments(id: number): void {
+    this.commentService.getCommentByTicketId(id).subscribe({
+      next: (res) => {
+        this.comments.set(res);
+        console.log('comments : ', res);
       },
       error: (err) => console.error(err),
     });

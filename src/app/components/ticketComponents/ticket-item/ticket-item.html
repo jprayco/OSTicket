@@ -21,7 +21,10 @@
           <small>Created Date : {{ createdDate() | date: 'MMM d, y'  }}</small>
         </div>
         <div>
-          <small>Failing Date : {{ failingDate() }}</small>
+          <small>Updated Date : {{ updatedDate() | date: 'MMM d, y'  }}</small>
+        </div>
+        <div>
+          <small>Due Date : {{ dueDate() | date: 'MMM d, y' }}</small>
         </div>
       </div>
       <div class="col-6 p-0 m-0">
@@ -33,6 +36,9 @@
         </div>
         <div>
           <small>Created By : {{createdBy()}}</small>
+        </div>
+        <div>
+          <small>Status: <b appStatusTextColor [status]="status()">{{status()}}</b> </small>
         </div>
       </div>
     </div>

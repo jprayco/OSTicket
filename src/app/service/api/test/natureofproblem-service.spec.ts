@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { NatureofproblemService } from './natureofproblem-service';
+import { NatureofproblemService } from '../natureofproblem-service';
 
 describe('NatureofproblemService', () => {
   let service: NatureofproblemService;

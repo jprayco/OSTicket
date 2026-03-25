@@ -7,7 +7,7 @@ import { ConsultantChart } from "../../Charts/consultant-chart/consultant-chart"
 
 @Component({
   selector: 'app-admin-home',
-  imports: [Layout, TicketCards, TicketCard, SlaChart, ConsultantChart],
+  imports: [Layout, TicketCards, SlaChart, ConsultantChart],
   templateUrl: './admin-home.html',
   styleUrl: './admin-home.scss',
 })

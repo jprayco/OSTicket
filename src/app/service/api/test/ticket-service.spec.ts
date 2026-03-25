@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { TicketLogs } from './ticket-logs';
+import { TicketService } from '../ticket-service';
 
-describe('TicketLogs', () => {
-  let service: TicketLogs;
+describe('TicketService', () => {
+  let service: TicketService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(TicketLogs);
+    service = TestBed.inject(TicketService);
   });
 
   it('should be created', () => {

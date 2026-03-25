@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-modal-button',
-  imports: [NgClass],
+  imports: [],
   templateUrl: './modal-button.html',
   styleUrl: './modal-button.scss',
 })
