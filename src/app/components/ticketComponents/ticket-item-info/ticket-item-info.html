@@ -1,11 +1,20 @@
-<div class="ticket-container" appPriortyBorderTopColor [priority]="ticket()?.natureOfProblems?.priority ?? 'LOW'">
+<div
+  class="ticket-container"
+  appPriortyBorderTopColor
+  [priority]="ticket()?.natureOfProblems?.priority ?? 'LOW'"
+>
   <div class="h5">
     <div class="d-flex justify-content-between">
       <div appTitleTextColor [priority]="ticket()?.natureOfProblems?.priority ?? 'LOW'">
-        <span class="fw-bold">Ticket Code :</span>
+        <span class="fw-bold">Ticket Code : </span>
         <span>{{ ticket()?.ticketCode }}</span>
       </div>
-      <div>
+      <div class="d-flex align-items-center">
+        <div class="fs-6">
+          <span appStatusTextColor [status]="ticket()?.sla?.status ?? ''">{{
+            ticket()?.sla?.status
+          }}</span>
+        </div>
         <div class="nav-item dropdown">
           <span class="" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             <i class="bi bi-three-dots-vertical"></i>
@@ -69,8 +78,7 @@
         </div>
       </div>
       <div>
-        <span class="fw-bold">Status : </span>
-        <span> {{ ticket()?.status }} </span>
+        <span class="fw-bold">Status : {{ ticket()?.status }} </span>
       </div>
       <div>
         <span class="fw-bold">Assigned To : </span>
@@ -86,7 +94,7 @@
       </div>
       <div>
         <span class="fw-bold">Due Date :</span>
-        <span> {{ ticket()?.sla?.dueDate | date: 'MMM d, y'}}</span>
+        <span> {{ ticket()?.sla?.dueDate | date: 'MMM d, y' }}</span>
       </div>
     </div>
   </div>
@@ -105,10 +113,17 @@
           {{ ticket()?.description }}
         </p>
       </div>
-      <div>
-        <span class="fw-bold">Attachment/s : </span>
-        <ng-content></ng-content>
-      </div>
+      @if (ticket()?.attachments?.length) {
+        <div>
+          <span class="fw-bold">Attachment/s : </span>
+          <div class="d-flex">
+            @for (attachment of ticket()?.attachments; track $index) {
+              <app-ticket-attachment [filename]="attachment.name" [url]="attachment.url" />
+            }
+          </div>
+          <ng-content></ng-content>
+        </div>
+      }
     </div>
   </div>
 </div>

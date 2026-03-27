@@ -3,7 +3,8 @@
     <div class="d-flex align-items-center">
       <span><i class="bi bi-person-circle fs-3 me-1"></i></span>
       <span
-        >{{ comment()?.createdBy?.name }} | <span class="fs-11">{{ comment()?.createdDate | date: 'MMM d, y' }}</span></span
+        >{{ comment()?.createdBy?.name }} |
+        <span class="fs-11">{{ comment()?.createdDate | date: 'MMM d, y' }}</span></span
       >
     </div>
     <div>
@@ -12,16 +13,22 @@
   </div>
   <hr />
   <div class="bg-light p-3 rounded">
-    <p [innerHTML]="comment()?.comment | formatTextLine">
-    </p>
+    <p [innerHTML]="comment()?.comment | formatTextLine"></p>
   </div>
   <div class="d-flex justify-content-end">
     <div>
       <span class="fs-11">{{ comment()?.commentType }}</span>
     </div>
   </div>
-  <div>
-    <span class="fw-bold">Attachment : </span>
-    <ng-content></ng-content>
-  </div>
+  @if (comment()?.attachments?.length) {
+    <div>
+      <span class="fw-bold">Attachment/s : </span>
+      <div class="d-flex">
+        @for (attachment of comment()?.attachments; track $index) {
+          <app-ticket-attachment [filename]="attachment.name" [url]="attachment.url" />
+        }
+      </div>
+      <ng-content></ng-content>
+    </div>
+  }
 </div>

@@ -1,25 +1,29 @@
-<form>
+<form [formGroup]="form" (ngSubmit)="submit()">
   <div class="mb-3">
-    <label for="exampleInputEmail1" class="form-label">Comment type</label>
-    <select name="" id="" class="form-control">
-      <option value=""></option>
-      <option value="" selected>Internal Comment</option>
-      <option value="">External Comment</option>
-    </select>
+    <div class="col-4 p-0 m-0">
+      <label for="commentType" class="">Comment Type :</label>
+    </div>
+    <app-select [form]="form" name="commentType" label="Comment Type ">
+      <option value="INTERNAL">Internal Comment</option>
+      <option value="EXTERNAL">External Comment</option>
+    </app-select>
   </div>
   <div class="mb-3">
-    <label for="exampleInputEmail1" class="form-label">Select Tag</label>
-    <select name="" id="" class="form-control">
-      <option value="">--</option>
-      <option value="">Proposed Solution</option>
-      <option value="">For Client Action</option>
-      <option value="">For Consultant Action</option>
-    </select>
+    <div class="col-4 p-0 m-0">
+      <label for="commentNote" class="">Comment Note :</label>
+    </div>
+    <app-select [form]="form" name="commentNote" label="Comment note ">
+      <option value="" disabled selected>--</option>
+      @for (notes of commentNotes(); track $index) {
+        <option [value]="notes.id">{{ notes.name }}</option>
+      }
+    </app-select>
   </div>
   <div class="mb-3">
-    <label for="exampleInputPassword1" class="form-label">Description</label>
-    <textarea name="" id="" class="form-control"></textarea>
+    <label for="comment" class="form-label">Description</label>
+    <textarea formControlName="comment" class="form-control"></textarea>
   </div>
+  <app-create-attachment [form]="form" name="files" />
   <div class="d-flex justify-content-end">
     <div>
       <button type="submit" class="btn btn-primary mx-2">Submit</button>

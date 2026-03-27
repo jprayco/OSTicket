@@ -35,7 +35,7 @@ export const appConfig: ApplicationConfig = {
       },
       initOptions: {
         onLoad: 'login-required',
-        redirectUri: `${env.appUrl}/home`,
+        redirectUri: window.location.href,
       },
       features: [
         withAutoRefreshToken({

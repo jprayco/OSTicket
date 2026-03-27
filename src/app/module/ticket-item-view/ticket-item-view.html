@@ -1,25 +1,18 @@
 <app-layout>
   <div class="row m-0 p-0 mt-3">
     <div class="col-8">
-      <app-ticket-item-info [ticket]="ticket()">
-        <div class="d-flex">
-          @for (attachment of ticket()?.attachments; track $index) {
-            <app-ticket-attachment [filename]="attachment.name" [url]="attachment.url" />
-          }
-        </div>
-      </app-ticket-item-info>
-      <hr />
-      <div class="mt-3 d-flex justify-content-between">
-        <div>Comments</div>
+      <app-ticket-item-info [ticket]="ticket()" />
+
+      <div class="mt-3 d-flex justify-content-end">
         <div>
-          @if (status() === 'Open') {
+          @if (ticket()?.status === 'OPEN' && hasAccess(allowed_user_role)) {
             <app-modal-button
               [modalId]="'acknowledge'"
               [btnName]="'Acknowledge'"
               [btnIcon]="'bi bi-check2-circle'"
               [btnStyle]="'btn btn-primary'"
             />
-          } @else {
+          } @else if (ticket()?.status === 'PENDING' || ticket()?.status === 'RESOLVE') {
             <app-modal-button
               [modalId]="'add-comment'"
               [btnName]="'Add Comment'"
@@ -29,16 +22,29 @@
           }
         </div>
       </div>
+      @if (comments().length) {
+        <hr />
+        <div>Comment/s</div>
+      }
+
       <app-modal-form [modalId]="'add-comment'" [title]="'Add Comment'">
-        <app-create-comment />
+        <app-create-comment
+          [ticket]="ticket()"
+          (onSuccess)="handleSuccess($event)"
+          (onError)="handleError($event)"
+          (onLoading)="isloading.set($event)"
+        />
       </app-modal-form>
       <app-modal-form [modalId]="'acknowledge'" [title]="'Acknowledge'">
-        <app-acknowledge />
+        <app-acknowledge
+          [ticket]="ticket()"
+          (onSuccess)="handleSuccess($event)"
+          (onError)="handleError($event)"
+          (onLoading)="isloading.set($event)"
+        />
       </app-modal-form>
       @for (comment of comments(); track $index) {
-        <app-ticket-item-comment [comment]="comment">
-          <app-ticket-attachment [filename]="'Resolution.pdf'" />
-        </app-ticket-item-comment>
+        <app-ticket-item-comment [comment]="comment" />
       }
     </div>
     <div class="col-4 p-0 m-0">
@@ -76,4 +82,10 @@
       </div>
     </div>
   </div>
+  @if (successMessage()) {
+    <app-alert [message]="successMessage()" type="success" />
+  }
+  @if (errorMessage()) {
+    <app-alert [message]="errorMessage()" type="error" />
+  }
 </app-layout>

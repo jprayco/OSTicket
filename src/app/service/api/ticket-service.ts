@@ -24,4 +24,8 @@ export class TicketService {
   createTicket(formData: FormData): Observable<any> {
     return this.http.post(`${this.API_URL}/ticket`, formData);
   }
+
+  acknowledgeTicket(data: any){
+    return this.http.post(`${this.API_URL}/ticket/acknowledge`, data);
+  }
 }

@@ -8,6 +8,8 @@ import { Escalate } from '../escalate/escalate';
 import { DatePipe } from '@angular/common';
 import { TicketResponseDTO } from '../../../model/api/TicketResponseDTO ';
 import { MinutesToDurationPipePipe } from '../../../pipe/minutes-to-duration-pipe-pipe';
+import { TicketAttachment } from "../ticket-attachment/ticket-attachment";
+import { StatusTextColor } from "../../../directives/status-text-color";
 
 @Component({
   selector: 'app-ticket-item-info',
@@ -19,8 +21,10 @@ import { MinutesToDurationPipePipe } from '../../../pipe/minutes-to-duration-pip
     ModalForm,
     Escalate,
     DatePipe,
-    MinutesToDurationPipePipe
-  ],
+    MinutesToDurationPipePipe,
+    TicketAttachment,
+    StatusTextColor
+],
   templateUrl: './ticket-item-info.html',
   styleUrl: './ticket-item-info.scss',
 })
