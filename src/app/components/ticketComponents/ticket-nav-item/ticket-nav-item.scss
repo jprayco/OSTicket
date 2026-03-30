@@ -1,6 +1,11 @@
 .ticket-nav {
-  padding: 10px;
-  width: 200px;
+  padding: 10px 40px;
+  width: fit-content;
   text-align: center;
   cursor: pointer;
+}
+
+.highlight{
+  color: #0a58ca;
+  border-bottom: 1px solid #0a58ca;
 }

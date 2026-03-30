@@ -1,6 +1,6 @@
 <div
   class="ticket-nav"
-  [ngClass]="router.url === navLink() ? 'bg-white' : ''"
+  [ngClass]="router.url === navLink() ? 'highlight' : ''"
   [routerLink]="navLink()"
 >
   {{ itemName() }}

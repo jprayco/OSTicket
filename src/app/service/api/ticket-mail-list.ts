@@ -12,4 +12,9 @@ export class TicketMailList {
   getTicketMailList(id:number){
     return this.http.get<any>(`${this.API_URL}/ticket-mail-list/${id}`);
   }
+
+  addUserToMailList(data: any){
+    return this.http.post(`${this.API_URL}/ticket-mail-list`, data);
+  }
+
 }

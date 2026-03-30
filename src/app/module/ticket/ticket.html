@@ -3,6 +3,7 @@
     <app-loading />
   }
   <app-ticket-nav [currentPage]="'ticket'" />
+  <div class="my-3 py-3"></div>
   <app-action-nav [form]="form" (submit)="onSubmit()" />
   @for (ticket of tickets(); track $index) {
     <app-ticket-item

@@ -70,7 +70,12 @@
               [btnStyle]="'btn btn-primary'"
             />
             <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing List'">
-              <app-add-mailing />
+              <app-add-mailing
+                [ticket]="ticket()"
+                (onSuccess)="handleSuccess($event)"
+                (onError)="handleError($event)"
+                (onLoading)="isloading.set($event)"
+              />
             </app-modal-form>
           </div>
         </div>
