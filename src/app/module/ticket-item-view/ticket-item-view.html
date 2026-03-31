@@ -1,5 +1,5 @@
 <app-layout>
-  <div class="row m-0 p-0 mt-3">
+  <div class="row m-0 p-3 mt-3">
     <div class="col-8">
       <app-ticket-item-info [ticket]="ticket()" />
 
@@ -10,14 +10,14 @@
               [modalId]="'acknowledge'"
               [btnName]="'Acknowledge'"
               [btnIcon]="'bi bi-check2-circle'"
-              [btnStyle]="'btn btn-primary'"
+              [btnStyle]="'btn btn-blue'"
             />
           } @else if (ticket()?.status === 'PENDING' || ticket()?.status === 'RESOLVE') {
             <app-modal-button
               [modalId]="'add-comment'"
               [btnName]="'Add Comment'"
               [btnIcon]="'bi bi-chat me-2'"
-              [btnStyle]="'btn btn-primary'"
+              [btnStyle]="'btn btn-blue'"
             />
           }
         </div>
@@ -67,7 +67,7 @@
               [modalId]="'add-mailing'"
               [btnName]="'Add'"
               [btnIcon]="'bi bi-envelope-plus-fill me-2'"
-              [btnStyle]="'btn btn-primary'"
+              [btnStyle]="'btn btn-blue'"
             />
             <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing List'">
               <app-add-mailing

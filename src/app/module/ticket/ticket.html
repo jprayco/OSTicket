@@ -2,37 +2,37 @@
   @if (isloading()) {
     <app-loading />
   }
-  <app-ticket-nav [currentPage]="'ticket'" />
-  <div class="my-3 py-3"></div>
   <app-action-nav [form]="form" (submit)="onSubmit()" />
-  @for (ticket of tickets(); track $index) {
-    <app-ticket-item
-      [ticketId]="ticket.id"
-      [priority]="ticket.natureOfProblems.priority"
-      [ticketStatus]="ticket.status"
-      [client]="ticket.company.companyCode"
-      [ticketClass]="ticket.classification.name"
-      [ticketNumber]="ticket.ticketCode"
-      [dueDate]="ticket.sla.dueDate"
-      [updatedDate]="ticket.updatedDate"
-      [title]="ticket.title"
-      [ticketDescription]="ticket.description"
-      [createdBy]="ticket.createdBy.name"
-      [createdDate]="ticket.createdDate"
-      [status]="ticket.sla.status"
+  <div class="item-body">
+    @for (ticket of tickets(); track $index) {
+      <app-ticket-item
+        [ticketId]="ticket.id"
+        [priority]="ticket.natureOfProblems.priority"
+        [ticketStatus]="ticket.status"
+        [client]="ticket.company.companyCode"
+        [ticketClass]="ticket.classification.name"
+        [ticketNumber]="ticket.ticketCode"
+        [dueDate]="ticket.sla.dueDate"
+        [updatedDate]="ticket.updatedDate"
+        [title]="ticket.title"
+        [ticketDescription]="ticket.description"
+        [createdBy]="ticket.createdBy.name"
+        [createdDate]="ticket.createdDate"
+        [status]="ticket.sla.status"
+      />
+    }
+    <app-pagination
+      [currentPage]="currentPage()"
+      [totalElements]="totalElements()"
+      [pageSize]="pageSize()"
+      [hasNextPage]="hasNextPage()"
+      (pageChange)="goToPage($event)"
     />
-  }
-  <app-pagination
-    [currentPage]="currentPage()"
-    [totalElements]="totalElements()"
-    [pageSize]="pageSize()"
-    [hasNextPage]="hasNextPage()"
-    (pageChange)="goToPage($event)"
-  />
-  @if (successMessage()) {
-    <app-alert [message]="successMessage()" type="success" />
-  }
-  @if (errorMessage()) {
-    <app-alert [message]="errorMessage()" type="error" />
-  }
+    @if (successMessage()) {
+      <app-alert [message]="successMessage()" type="success" />
+    }
+    @if (errorMessage()) {
+      <app-alert [message]="errorMessage()" type="error" />
+    }
+  </div>
 </app-layout>

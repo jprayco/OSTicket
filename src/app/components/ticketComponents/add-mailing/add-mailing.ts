@@ -47,6 +47,7 @@ export class AddMailing {
     this.mailListService.addUserToMailList(payload).subscribe({
       next: (res) => {
         console.log(res);
+        this.form.reset();
         this.onSuccess.emit('User Email Added!');
         this.onLoading.emit(false);
       },

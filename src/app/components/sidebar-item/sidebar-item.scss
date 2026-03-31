@@ -1,6 +1,19 @@
-.sidebar-item{
-    width: 100%;
-    margin: 0.5rem 0;
-    padding: 0.5rem;
-    cursor: pointer;
+.sidebar-item {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+.current-page {
+  background-color: #244e91;
+}
+
+.collapse-item {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.5rem 3rem;
+  cursor: pointer;
+  color: #fff;
 }

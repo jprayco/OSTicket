@@ -3,9 +3,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: white;
 }
 
-.sidebar{
-    height: 100vh;
-    padding: 5px;
+.sidebar {
+  height: 100vh;
+  background-color: #284168;
+}
+
+.sidebar-item-container {
+  height: 88.8vh;
+  overflow-y: auto;
 }

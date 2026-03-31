@@ -1,8 +1,12 @@
 <div
-  class="sidebar-item"
-  [ngClass]="router.url.split('/')[1] === navLink().split('/')[1] ? 'bg-light' : ''"
+  data-bs-toggle="collapse"
+  href="#collapseExample"
+  role="button"
+  aria-expanded="false"
+  aria-controls="collapseExample"
+  [ngClass]="[className(), router.url.startsWith(navLink()) ? 'current-page' : '']"
   [routerLink]="navLink()"
 >
-<i class={{itemIcon()}}></i>
+  <i class="{{ itemIcon() }}"></i>
   {{ itemName() }}
 </div>

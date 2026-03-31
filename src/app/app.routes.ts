@@ -43,7 +43,25 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'ticket/:id',
+    path: 'ticket/new-ticket/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'ticket/pending/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'ticket/resolved/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'ticket/closed/:id',
     loadComponent: () => {
       return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
     },
@@ -76,6 +94,30 @@ export const routes: Routes = [
     path: 'cr-ticket/failed',
     loadComponent: () => {
       return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
+    },
+  },
+  {
+    path: 'cr-ticket/new-ticket/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'cr-ticket/pending/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'cr-ticket/resolved/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'cr-ticket/closed/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
     },
   },
   {

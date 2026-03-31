@@ -4,28 +4,101 @@
       <img src="images/beacon-logo.png" alt="beacon-logo" width="120" />
     </div>
   </div>
-  <hr />
-  <div>
-    <app-sidebar-item [itemName]="'Home'" [itemIcon]="'bi bi-house-fill'" [navLink]="'/home'" />
+  <div class="sidebar-item-container">
+    <app-sidebar-item
+      [itemName]="'Home'"
+      [itemIcon]="'bi bi-house-fill'"
+      [navLink]="'/home'"
+      [className]="'sidebar-item'"
+    />
     @if (hasAccess(nav_ticket_user_role)) {
-      <app-sidebar-item
-        [itemName]="'Ticket'"
+      <app-sidebar-btn-collapse
+        [id]="'ticket'"
+        [name]="'Tickets'"
         [itemIcon]="'bi bi-ticket-perforated-fill'"
-        [navLink]="'/ticket/new-ticket'"
+        [className]="'sidebar-item'"
+        (click)="toggleCollapse('ticket')"
       />
+      @if (isOpen('ticket')) {
+        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+          <li>
+            <app-sidebar-item
+              [itemName]="'New'"
+              [className]="'collapse-item'"
+              [navLink]="'/ticket/new-ticket'"
+            />
+          </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Pending'"
+              [className]="'collapse-item'"
+              [navLink]="'/ticket/pending'"
+            />
+          </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Resolved'"
+              [className]="'collapse-item'"
+              [navLink]="'/ticket/resolved'"
+            />
+          </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Closed'"
+              [className]="'collapse-item'"
+              [navLink]="'/ticket/closed'"
+            />
+          </li>
+        </ul>
+      }
     }
     @if (hasAccess(nav_crticket_user_role)) {
-      <app-sidebar-item
-        [itemName]="'CR Ticket'"
-        [itemIcon]="'bi bi-ticket-detailed-fill'"
-        [navLink]="'/cr-ticket/new-ticket'"
+      <app-sidebar-btn-collapse
+        [id]="'cr-ticket'"
+        [name]="'Cr Tickets'"
+        [itemIcon]="'bi bi-ticket-perforated-fill'"
+        [className]="'sidebar-item'"
+        (click)="toggleCollapse('cr-ticket')"
       />
+      @if (isOpen('cr-ticket')) {
+        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+          <li>
+            <app-sidebar-item
+              [itemName]="'New'"
+              [className]="'collapse-item'"
+              [navLink]="'/cr-ticket/new-ticket'"
+            />
+          </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Pending'"
+              [className]="'collapse-item'"
+              [navLink]="'/cr-ticket/pending'"
+            />
+          </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Resolved'"
+              [className]="'collapse-item'"
+              [navLink]="'/cr-ticket/resolved'"
+            />
+          </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Closed'"
+              [className]="'collapse-item'"
+              [navLink]="'/cr-ticket/closed'"
+            />
+          </li>
+        </ul>
+      }
     }
     @if (hasAccess(nav_client_user_role)) {
       <app-sidebar-item
         [itemName]="'Clients'"
         [itemIcon]="'bi bi-person-bounding-box'"
         [navLink]="'/client'"
+        [className]="'sidebar-item'"
       />
     }
     @if (hasAccess(nav_reports_user_role)) {
@@ -33,6 +106,7 @@
         [itemName]="'Reports'"
         [itemIcon]="'bi bi-bar-chart-line-fill'"
         [navLink]="'/reports'"
+        [className]="'sidebar-item'"
       />
     }
     @if (hasAccess(nav_ticket_settings_user_role)) {
@@ -40,6 +114,7 @@
         [itemName]="'Ticket Settings'"
         [itemIcon]="'bi bi-ticket-detailed'"
         [navLink]="'/ticket-settings'"
+        [className]="'sidebar-item'"
       />
     }
     @if (hasAccess(nav_logs_user_role)) {

@@ -1,1 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
+.btn.btn-blue {
+  border: none;
+  background: #3c619c;
+  padding: 7px 15px;
+  color: #fff;
+
+  &:hover {
+    background: darken(#3c619c, 10%);
+    color: #fff;
+  }
+}
+
+.pagination {
+  .page-item.active .page-link {
+    background-color: #3c619c;
+    border-color: #3c619c;
+    color: #fff;
+  }
+
+  .page-link {
+    color: #3c619c;
+
+    &:focus {
+      box-shadow: 0 0 0 0.25rem rgba(60, 97, 156, 0.25);
+    }
+  }
+}
+

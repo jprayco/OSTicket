@@ -42,8 +42,12 @@ export class Header {
       return this.pathToPageName[url];
     }
 
-    // check dynamic routes
-    if (url.match(/^\/ticket\/[^/]+$/)) {
+    // check dynamic routes - order matters, more specific first
+    if (url.match(/^\/cr-ticket\//)) {
+      return 'CR Ticket';
+    }
+
+    if (url.match(/^\/ticket\//)) {
       return 'Ticket';
     }
 

@@ -1,11 +1,11 @@
 import { Component, inject, input } from '@angular/core';
 import { TicketCard } from '../ticket-card/ticket-card';
 import { DatePipe, NgClass } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PriortyBorderTopColor } from '../../../directives/priorty-border-top-color';
 import { PriorityTextColor } from '../../../directives/priority-text-color';
 import { TitleTextColor } from '../../../directives/title-text-color';
-import { StatusTextColor } from "../../../directives/status-text-color";
+import { StatusTextColor } from '../../../directives/status-text-color';
 
 @Component({
   selector: 'app-ticket-item',
@@ -15,8 +15,8 @@ import { StatusTextColor } from "../../../directives/status-text-color";
     PriorityTextColor,
     TitleTextColor,
     DatePipe,
-    StatusTextColor
-],
+    StatusTextColor,
+  ],
   templateUrl: './ticket-item.html',
   styleUrl: './ticket-item.scss',
 })
@@ -34,6 +34,7 @@ export class TicketItem {
   ticketDescription = input('Open');
   createdBy = input('John Doe');
   route = inject(ActivatedRoute);
-  ticketId = input<number>(); 
+  ticketId = input<number>();
 
+  constructor(public router: Router) {}
 }

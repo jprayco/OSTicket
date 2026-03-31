@@ -1,11 +1,11 @@
-<div class="d-flex justify-content-end my-3">
+<div class="d-flex justify-content-end my-3 px-4">
   <div class="d-flex">
     @if (isCurrentPageClient()) {
       <app-modal-button
         [modalId]="'add-client'"
         [btnName]="'Add Client'"
         [btnIcon]="'bi bi-plus'"
-        [btnStyle]="'btn btn-primary'"
+        [btnStyle]="'btn btn-blue'"
       />
       <app-modal-form [modalId]="'add-client'" [title]="'Add Client'">
         <app-client-form [form]="form()" (submit)="(submit)" />
@@ -16,7 +16,7 @@
           [modalId]="'create-ticket'"
           [btnName]="'Create'"
           [btnIcon]="'bi bi-plus'"
-          [btnStyle]="'btn btn-primary'"
+          [btnStyle]="'btn btn-blue'"
         />
         <app-modal-form [modalId]="'create-ticket'" [title]="'Create Ticket'">
           <app-ticket-form [form]="form()" (submit)="(submit)" />

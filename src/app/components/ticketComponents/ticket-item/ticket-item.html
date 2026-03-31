@@ -3,7 +3,7 @@
     class="ticket-card"
     appPriortyBorderTopColor
     [priority]="priority()"
-    [routerLink]="['/ticket', ticketId()]"
+    [routerLink]="[router.url, ticketId()]"
   >
     <div class="d-flex justify-content-between">
       <small appPriorityTextColor [priority]="priority()"

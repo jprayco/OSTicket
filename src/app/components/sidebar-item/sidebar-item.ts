@@ -12,6 +12,7 @@ export class SidebarItem {
   itemName = input('');
   itemIcon = input('')
   navLink = input('/');
+  className = input('/');
 
     constructor(public router: Router) {}
 }
