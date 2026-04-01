@@ -25,11 +25,17 @@ export class TicketService {
     return this.http.post(`${this.API_URL}/ticket`, formData);
   }
 
-  acknowledgeTicket(data: any){
+  acknowledgeTicket(data: any) {
     return this.http.post(`${this.API_URL}/ticket/acknowledge`, data);
   }
 
-  updateStatus(data: any){
+  updateStatus(data: any) {
     return this.http.post(`${this.API_URL}/ticket/update-status`, data);
+  }
+
+  countTicket(status: string): Observable<number>  {
+    return this.http.get<any>(`${this.API_URL}/ticket/count`, {
+      params: { status },
+    });
   }
 }

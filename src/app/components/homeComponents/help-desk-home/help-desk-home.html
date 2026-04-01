@@ -3,17 +3,17 @@
     <div class="d-flex justify-content-center mt-3">
       <app-ticket-cards-header
         [name]="'New Ticket'"
-        [ticketCount]="'5'"
+        [ticketCount]="newTicket()"
         [cardColor]="'card-outline'"
       />
-      <app-ticket-cards-header [name]="'Pending'" [ticketCount]="'5'" [cardColor]="'card-blue'" />
+      <app-ticket-cards-header [name]="'Pending'" [ticketCount]="pending()" [cardColor]="'card-blue'" />
       <app-ticket-cards-header
         [name]="'Resolved'"
-        [ticketCount]="'3'"
+        [ticketCount]="resolved()"
         [cardColor]="'card-yellow'"
       />
-      <app-ticket-cards-header [name]="'Closed'" [ticketCount]="'2'" [cardColor]="'card-green'" />
-      <app-ticket-cards-header [name]="'Failed'" [ticketCount]="'1'" [cardColor]="'card-red'" />
+      <app-ticket-cards-header [name]="'Closed'" [ticketCount]="closed()" [cardColor]="'card-green'" />
+      <app-ticket-cards-header [name]="'Failed'" [ticketCount]="0" [cardColor]="'card-red'" />
     </div>
 
     <div class="mt-3">

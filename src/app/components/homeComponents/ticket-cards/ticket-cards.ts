@@ -9,6 +9,6 @@ import { Component, input } from '@angular/core';
 })
 export class TicketCards {
   name = input('');
-  ticketCount = input('');
+  ticketCount = input(0);
   cardColor = input('');
 }

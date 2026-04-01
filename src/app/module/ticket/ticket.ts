@@ -9,7 +9,7 @@ import { Pagination } from '../../components/pagination/pagination';
 import { Loading } from '../../components/loading/loading';
 import { closeModal } from '../../service/util/close-modal.util';
 import { Router } from '@angular/router';
-import { Alert } from "../../components/alert/alert";
+import { Alert } from '../../components/alert/alert';
 
 @Component({
   selector: 'app-ticket',
@@ -63,14 +63,19 @@ export class Ticket {
   }
 
   loadTickets(): void {
+    this.isloading.set(true);
     this.ticketService.getTicket(this.currentPage(), this.pageSize(), this.currentURL).subscribe({
       next: (res) => {
         this.tickets.set(res.results);
         this.totalElements.set(res.totalElements);
         this.hasNextPage.set(res.hasNextPage);
+        this.isloading.set(false);
         console.log(res);
       },
-      error: (err) => console.error(err),
+      error: (err) => {
+        console.error(err);
+        this.isloading.set(false);
+      },
     });
   }
 
@@ -95,7 +100,11 @@ export class Ticket {
     console.log('payload : ', payload);
 
     const formData = new FormData();
-    formData.append('ticket', new Blob([JSON.stringify(payload)], { type: 'application/json' }), 'ticket');
+    formData.append(
+      'ticket',
+      new Blob([JSON.stringify(payload)], { type: 'application/json' }),
+      'ticket',
+    );
     (raw.files as File[]).forEach((file) => formData.append('files', file));
     this.isloading.set(true);
     closeModal('create-ticket');
