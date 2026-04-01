@@ -28,4 +28,8 @@ export class TicketService {
   acknowledgeTicket(data: any){
     return this.http.post(`${this.API_URL}/ticket/acknowledge`, data);
   }
+
+  updateStatus(data: any){
+    return this.http.post(`${this.API_URL}/ticket/update-status`, data);
+  }
 }

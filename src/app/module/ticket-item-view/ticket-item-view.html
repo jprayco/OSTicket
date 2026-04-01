@@ -1,8 +1,12 @@
 <app-layout>
   <div class="row m-0 p-3 mt-3">
     <div class="col-8">
-      <app-ticket-item-info [ticket]="ticket()" />
-
+      <app-ticket-item-info
+        [ticket]="ticket()"
+        (onSuccess)="handleSuccess($event)"
+        (onError)="handleError($event)"
+        (onLoading)="isloading.set($event)"
+      />
       <div class="mt-3 d-flex justify-content-end">
         <div>
           @if (ticket()?.status === 'OPEN' && hasAccess(allowed_user_role)) {
@@ -62,22 +66,24 @@
       <div class="border my-3 rounded p-3">
         <div class="mt-3 d-flex justify-content-between">
           <div>Ticket Mailing List</div>
-          <div>
-            <app-modal-button
-              [modalId]="'add-mailing'"
-              [btnName]="'Add'"
-              [btnIcon]="'bi bi-envelope-plus-fill me-2'"
-              [btnStyle]="'btn btn-blue'"
-            />
-            <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing List'">
-              <app-add-mailing
-                [ticket]="ticket()"
-                (onSuccess)="handleSuccess($event)"
-                (onError)="handleError($event)"
-                (onLoading)="isloading.set($event)"
+          @if (ticket()?.status !== 'CLOSED') {
+            <div>
+              <app-modal-button
+                [modalId]="'add-mailing'"
+                [btnName]="'Add'"
+                [btnIcon]="'bi bi-envelope-plus-fill me-2'"
+                [btnStyle]="'btn btn-blue'"
               />
-            </app-modal-form>
-          </div>
+              <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing List'">
+                <app-add-mailing
+                  [ticket]="ticket()"
+                  (onSuccess)="handleSuccess($event)"
+                  (onError)="handleError($event)"
+                  (onLoading)="isloading.set($event)"
+                />
+              </app-modal-form>
+            </div>
+          }
         </div>
         <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing'"></app-modal-form>
         <hr />
