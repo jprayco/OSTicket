@@ -1,9 +1,9 @@
 import { Component, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TicketMailList } from '../../../service/api/ticket-mail-list';
-import { Input } from '../../form/input/input';
-import { TicketResponseDTO } from '../../../model/api/TicketResponseDTO ';
-import { closeModal } from '../../../service/util/close-modal.util';
+import { Input } from '../../../form/input/input';
+import { TicketMailList } from '../../../../service/api/ticket-mail-list';
+import { TicketResponseDTO } from '../../../../model/api/TicketResponseDTO ';
+import { closeModal } from '../../../../service/util/close-modal.util';
 
 @Component({
   selector: 'app-add-mailing',

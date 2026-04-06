@@ -5,10 +5,10 @@
   aria-labelledby="exampleModalLabel"
   aria-hidden="true"
 >
-  <div class="modal-dialog ">
-    <div class="modal-content border-top-blue">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" [class]="headerColor()">
       <div class="text-center mt-3">
-        <h1 class="fs-5" id="exampleModalLabel">{{ title() }}</h1>
+        <h1 class="fs-5" [class]="headerTextColor()" id="exampleModalLabel">{{ title() }}</h1>
       </div>
       <hr />
       <div class="modal-body">

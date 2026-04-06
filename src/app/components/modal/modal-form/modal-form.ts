@@ -9,4 +9,6 @@ import { Component, input } from '@angular/core';
 export class ModalForm {
   modalId = input('');
   title = input('');
+  headerColor = input('');
+  headerTextColor = input('');
 }

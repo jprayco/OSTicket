@@ -8,9 +8,6 @@ import { TicketMailingItem } from '../../components/ticketComponents/ticket-mail
 import { TicketAttachment } from '../../components/ticketComponents/ticket-attachment/ticket-attachment';
 import { ModalButton } from '../../components/modal/modal-button/modal-button';
 import { ModalForm } from '../../components/modal/modal-form/modal-form';
-import { CreateComment } from '../../components/ticketComponents/create-comment/create-comment';
-import { Acknowledge } from '../../components/ticketComponents/acknowledge/acknowledge';
-import { AddMailing } from '../../components/ticketComponents/add-mailing/add-mailing';
 import { TicketService } from '../../service/api/ticket-service';
 import { ActivatedRoute } from '@angular/router';
 import { TicketLogs } from '../../service/api/ticket-logs';
@@ -20,6 +17,9 @@ import { CommentDTO } from '../../model/api/CommentDTO';
 import { CommentService } from '../../service/api/comment-service';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Alert } from "../../components/alert/alert";
+import { CreateComment } from '../../components/ticketComponents/actions/create-comment/create-comment';
+import { Acknowledge } from '../../components/ticketComponents/actions/acknowledge/acknowledge';
+import { AddMailing } from '../../components/ticketComponents/actions/add-mailing/add-mailing';
 
 @Component({
   selector: 'app-ticket-item-view',

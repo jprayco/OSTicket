@@ -22,7 +22,14 @@
             </span>
             <ul class="dropdown-menu dropdown-menu-lg-end">
               @if (ticket()?.status === 'RESOLVE') {
-                <li><button class="dropdown-item" (click)="closeTicket()">Closed</button></li>
+                <li>
+                  <app-modal-button
+                    [modalId]="'close'"
+                    [btnName]="'Close'"
+                    [btnIcon]="''"
+                    [btnStyle]="'btn-select'"
+                  />
+                </li>
               } @else {
                 @if (ticket()?.status === 'OPEN') {
                   <li><a class="dropdown-item">Cancel</a></li>
@@ -35,16 +42,48 @@
                       [btnStyle]="'btn-select'"
                     />
                   </li>
-                  <li><a class="dropdown-item" href="#">Cancel</a></li>
+                  <li>
+                    <app-modal-button
+                      [modalId]="'cancel'"
+                      [btnName]="'Cancel'"
+                      [btnIcon]="''"
+                      [btnStyle]="'btn-select'"
+                    />
+                  </li>
                 }
               }
             </ul>
           </div>
         }
-
         <div>
-          <app-modal-form [modalId]="'escalate'" [title]="'Escalate'">
+          <app-modal-form
+            [modalId]="'escalate'"
+            [title]="'Escalate'"
+            [headerColor]="'border-top-blue'"
+          >
             <app-escalate />
+          </app-modal-form>
+
+          <app-modal-form
+            [modalId]="'cancel'"
+            [title]="'Cancel'"
+            [headerColor]="'border-top-red'"
+            [headerTextColor]="'text-red'"
+          >
+            <app-cancel
+              [ticket]="ticket()"
+              (onSuccess)="onSuccess.emit($event)"
+              (onError)="onError.emit($event)"
+              (onLoading)="onLoading.emit($event)"
+            />
+          </app-modal-form>
+          <app-modal-form [modalId]="'close'" [title]="'Close'" [headerColor]="'border-top-blue'">
+            <app-close
+              [ticket]="ticket()"
+              (onSuccess)="onSuccess.emit($event)"
+              (onError)="onError.emit($event)"
+              (onLoading)="onLoading.emit($event)"
+            />
           </app-modal-form>
         </div>
       </div>

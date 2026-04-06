@@ -31,7 +31,11 @@
         <div>Comment/s</div>
       }
 
-      <app-modal-form [modalId]="'add-comment'" [title]="'Add Comment'">
+      <app-modal-form
+        [modalId]="'add-comment'"
+        [title]="'Add Comment'"
+        [headerColor]="'border-top-blue'"
+      >
         <app-create-comment
           [ticket]="ticket()"
           (onSuccess)="handleSuccess($event)"
@@ -39,7 +43,11 @@
           (onLoading)="isloading.set($event)"
         />
       </app-modal-form>
-      <app-modal-form [modalId]="'acknowledge'" [title]="'Acknowledge'">
+      <app-modal-form
+        [modalId]="'acknowledge'"
+        [title]="'Acknowledge'"
+        [headerColor]="'border-top-blue'"
+      >
         <app-acknowledge
           [ticket]="ticket()"
           (onSuccess)="handleSuccess($event)"
@@ -74,7 +82,11 @@
                 [btnIcon]="'bi bi-envelope-plus-fill me-2'"
                 [btnStyle]="'btn btn-blue'"
               />
-              <app-modal-form [modalId]="'add-mailing'" [title]="'Add Mailing List'">
+              <app-modal-form
+                [modalId]="'add-mailing'"
+                [title]="'Add Mailing List'"
+                [headerColor]="'border-top-blue'"
+              >
                 <app-add-mailing
                   [ticket]="ticket()"
                   (onSuccess)="handleSuccess($event)"

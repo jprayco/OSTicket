@@ -1,10 +1,10 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import { CommentService } from '../../../service/api/comment-service';
-import { Select } from '../../form/select/select';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CreateAttachment } from '../create-attachment/create-attachment';
-import { TicketResponseDTO } from '../../../model/api/TicketResponseDTO ';
-import { closeModal } from '../../../service/util/close-modal.util';
+import { Select } from '../../../form/select/select';
+import { CreateAttachment } from '../../create-attachment/create-attachment';
+import { CommentService } from '../../../../service/api/comment-service';
+import { TicketResponseDTO } from '../../../../model/api/TicketResponseDTO ';
+import { closeModal } from '../../../../service/util/close-modal.util';
 
 @Component({
   selector: 'app-create-comment',
