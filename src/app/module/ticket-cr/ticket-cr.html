@@ -1,95 +1,42 @@
 <app-layout>
-  test
-  <!-- <app-action-nav /> -->
-  <app-ticket-item
-    [priority]="'Low'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-1'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
+  @if (isloading()) {
+    <app-loading />
+  }
+  <app-action-nav
+    (onSuccess)="handleSuccess($event)"
+    (onError)="handleError($event)"
+    (onLoading)="isloading.set($event)"
   />
-  <app-ticket-item
-    [priority]="'Low'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-2'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-
-  <app-ticket-item
-    [priority]="'Medium'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-3'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-  <app-ticket-item
-    [priority]="'Low'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-4'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-  <app-ticket-item
-    [priority]="'High'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-5'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-  <app-ticket-item
-    [priority]="'Low'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-6'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-  <app-ticket-item
-    [priority]="'Low'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-7'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-  <app-ticket-item
-    [priority]="'Low'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-8'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-  <app-ticket-item
-    [priority]="'Very High'"
-    [ticketStatus]="'Open'"
-    [client]="'DOT'"
-    [ticketClass]="'Incident'"
-    [ticketNumber]="'DOT-9'"
-    [title]="'Server Down'"
-    [ticketDescription]="'the quick brown fox jumps over the lazy dog.'"
-  />
-  <nav aria-label="Page navigation example" class="d-flex justify-content-end">
-    <ul class="pagination">
-      <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-      <li class="page-item"><a class="page-link" href="#">1</a></li>
-      <li class="page-item"><a class="page-link" href="#">2</a></li>
-      <li class="page-item"><a class="page-link" href="#">3</a></li>
-      <li class="page-item"><a class="page-link" href="#">Next</a></li>
-    </ul>
-  </nav>
+  <div class="item-body">
+    @for (ticket of tickets(); track $index) {
+      <app-ticket-item
+        [ticketId]="ticket.id"
+        [priority]="ticket.natureOfProblems.priority"
+        [ticketStatus]="ticket.status"
+        [client]="ticket.company.companyCode"
+        [ticketClass]="ticket.classification.name"
+        [ticketNumber]="ticket.ticketCode"
+        [dueDate]="ticket.sla.dueDate"
+        [updatedDate]="ticket.updatedDate"
+        [title]="ticket.title"
+        [ticketDescription]="ticket.description"
+        [createdBy]="ticket.createdBy.name"
+        [createdDate]="ticket.createdDate"
+        [status]="ticket.sla.status"
+      />
+    }
+    <app-pagination
+      [currentPage]="currentPage()"
+      [totalElements]="totalElements()"
+      [pageSize]="pageSize()"
+      [hasNextPage]="hasNextPage()"
+      (pageChange)="goToPage($event)"
+    />
+    @if (successMessage()) {
+      <app-alert [message]="successMessage()" type="success" />
+    }
+    @if (errorMessage()) {
+      <app-alert [message]="errorMessage()" type="error" />
+    }
+  </div>
 </app-layout>

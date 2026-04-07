@@ -11,9 +11,9 @@ export class TicketService {
   http = inject(HttpClient);
   private API_URL = env.apiUrl;
 
-  getTicket(page: number = 0, size: number = 1, status: string) {
+  getTicket(page: number = 0, size: number = 1, status: string, classification: number) {
     return this.http.get<any>(`${this.API_URL}/ticket`, {
-      params: { page, size, status },
+      params: { page, size, status, classification },
     });
   }
 

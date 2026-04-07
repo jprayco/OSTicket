@@ -37,7 +37,7 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'ticket/failed',
+    path: 'ticket/cancelled',
     loadComponent: () => {
       return import('./module/ticket/ticket').then((m) => m.Ticket);
     },
@@ -67,6 +67,12 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'ticket/cancelled/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
     path: 'cr-ticket/new-ticket',
     loadComponent: () => {
       return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
@@ -91,7 +97,7 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'cr-ticket/failed',
+    path: 'cr-ticket/cancelled',
     loadComponent: () => {
       return import('./module/ticket-cr/ticket-cr').then((m) => m.TicketCr);
     },
@@ -116,6 +122,12 @@ export const routes: Routes = [
   },
   {
     path: 'cr-ticket/closed/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'cr-ticket/cancelled/:id',
     loadComponent: () => {
       return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
     },

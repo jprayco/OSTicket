@@ -8,7 +8,7 @@
         [btnStyle]="'btn btn-blue'"
       />
       <app-modal-form [modalId]="'add-client'" [title]="'Add Client'">
-        <app-client-form [form]="form()" (submit)="(submit)" />
+        <!--  <app-client-form [form]="form()" (submit)="(submit)" /> -->
       </app-modal-form>
     } @else {
       @if (hasAccess(has_create_ticket_roles)) {
@@ -19,7 +19,11 @@
           [btnStyle]="'btn btn-blue'"
         />
         <app-modal-form [modalId]="'create-ticket'" [title]="'Create Ticket'">
-          <app-ticket-form [form]="form()" (submit)="(submit)" />
+          <app-create-ticket
+            (onSuccess)="onSuccess.emit($event)"
+            (onError)="onError.emit($event)"
+            (onLoading)="onLoading.emit($event)"
+          />
         </app-modal-form>
       }
     }

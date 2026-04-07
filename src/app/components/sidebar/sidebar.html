@@ -49,6 +49,13 @@
               [navLink]="'/ticket/closed'"
             />
           </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Cancelled'"
+              [className]="'collapse-item'"
+              [navLink]="'/ticket/cancelled'"
+            />
+          </li>
         </ul>
       }
     }
@@ -88,6 +95,13 @@
               [itemName]="'Closed'"
               [className]="'collapse-item'"
               [navLink]="'/cr-ticket/closed'"
+            />
+          </li>
+          <li>
+            <app-sidebar-item
+              [itemName]="'Cancelled'"
+              [className]="'collapse-item'"
+              [navLink]="'/cr-ticket/cancelled'"
             />
           </li>
         </ul>
