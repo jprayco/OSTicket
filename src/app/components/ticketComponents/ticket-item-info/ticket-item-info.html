@@ -15,7 +15,7 @@
             ticket()?.sla?.status
           }}</span>
         </div>
-        @if (ticket()?.status !== 'CLOSED') {
+        @if (ticket()?.status !== 'CLOSED' && !user_roles.includes('Consultant')) {
           <div class="nav-item dropdown">
             <span class="" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="bi bi-three-dots-vertical"></i>
@@ -68,9 +68,13 @@
             [title]="'Escalate'"
             [headerColor]="'border-top-blue'"
           >
-            <app-escalate />
+            <app-escalate
+              [ticket]="ticket()"
+              (onSuccess)="onSuccess.emit($event)"
+              (onError)="onError.emit($event)"
+              (onLoading)="onLoading.emit($event)"
+            />
           </app-modal-form>
-
           <app-modal-form
             [modalId]="'cancel'"
             [title]="'Cancel'"

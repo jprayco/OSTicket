@@ -2,7 +2,11 @@
   @if (isloading()) {
     <app-loading />
   }
-  <app-action-nav [form]="form" (submit)="onSubmit()" />
+  <app-action-nav
+    (onSuccess)="handleSuccess($event)"
+    (onError)="handleError($event)"
+    (onLoading)="isloading.set($event)"
+  />
   <div class="table-container">
     <table class="table">
       <thead>

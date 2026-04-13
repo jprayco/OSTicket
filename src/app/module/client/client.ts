@@ -6,8 +6,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Alert } from '../../components/alert/alert';
 import { closeModal } from '../../service/util/close-modal.util';
-import { Pagination } from "../../components/pagination/pagination";
-import { Loading } from "../../components/loading/loading";
+import { Pagination } from '../../components/pagination/pagination';
+import { Loading } from '../../components/loading/loading';
 
 @Component({
   selector: 'app-client',
@@ -16,7 +16,6 @@ import { Loading } from "../../components/loading/loading";
   styleUrl: './client.scss',
 })
 export class Client {
-  private fb = inject(FormBuilder);
   clientService = inject(ClientService);
   clients = signal<any[]>([]);
 
@@ -27,13 +26,6 @@ export class Client {
   totalElements = signal(0);
   hasNextPage = signal(false);
   isloading = signal(false);
-
-  form = this.fb.group({
-    companyCode: ['', [Validators.required, Validators.minLength(3)]],
-    companyName: ['', Validators.required],
-    contractStart: ['', Validators.required],
-    contractEnd: ['', Validators.required],
-  });
 
   ngOnInit(): void {
     this.loadClients();
@@ -56,24 +48,14 @@ export class Client {
     this.loadClients();
   }
 
-  onSubmit() {
-    if (this.form.invalid) {
-      console.log('fields are required');
-      this.form.markAllAsTouched();
-      return;
-    }
-    this.isloading.set(true);
-    closeModal('add-client');
-    this.clientService.createClient(this.form.value).subscribe({
-      next: (res) => {
-        this.successMessage.set('Client created successfully!');
-        this.form.reset();
-        this.loadClients(); 
-        this.isloading.set(false);
-      },
-      error: (err) => {
-        this.errorMessage.set('Failed to create client. Please try again.');
-      },
-    });
+  handleSuccess(message: string): void {
+    this.successMessage.set(message);
+    this.loadClients();
   }
+
+  handleError(message: string): void {
+    this.errorMessage.set(message);
+  }
+
+
 }

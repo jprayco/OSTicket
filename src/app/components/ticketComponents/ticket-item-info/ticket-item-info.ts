@@ -13,6 +13,7 @@ import { StatusTextColor } from '../../../directives/status-text-color';
 import { TicketService } from '../../../service/api/ticket-service';
 import { Cancel } from '../actions/cancel/cancel';
 import { Close } from '../actions/close/close';
+import Keycloak from 'keycloak-js';
 
 @Component({
   selector: 'app-ticket-item-info',
@@ -38,4 +39,7 @@ export class TicketItemInfo {
   onSuccess = output<string>();
   onError = output<string>();
   onLoading = output<boolean>();
+
+  private keycloak = inject(Keycloak);
+  user_roles: string[] = this.keycloak.tokenParsed?.['resource_access']?.['web']?.['roles'] ?? [];
 }

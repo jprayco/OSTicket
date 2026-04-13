@@ -21,13 +21,16 @@
       />
       @if (isOpen('ticket')) {
         <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-          <li>
-            <app-sidebar-item
-              [itemName]="'New'"
-              [className]="'collapse-item'"
-              [navLink]="'/ticket/new-ticket'"
-            />
-          </li>
+          @if (!user_roles.includes('Consultant')) {
+            <li>
+              <app-sidebar-item
+                [itemName]="'New'"
+                [className]="'collapse-item'"
+                [navLink]="'/ticket/new-ticket'"
+              />
+            </li>
+          }
+
           <li>
             <app-sidebar-item
               [itemName]="'Pending'"
@@ -69,13 +72,16 @@
       />
       @if (isOpen('cr-ticket')) {
         <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-          <li>
-            <app-sidebar-item
-              [itemName]="'New'"
-              [className]="'collapse-item'"
-              [navLink]="'/cr-ticket/new-ticket'"
-            />
-          </li>
+          @if (!user_roles.includes('Consultant')) {
+            <li>
+              <app-sidebar-item
+                [itemName]="'New'"
+                [className]="'collapse-item'"
+                [navLink]="'/cr-ticket/new-ticket'"
+              />
+            </li>
+          }
+
           <li>
             <app-sidebar-item
               [itemName]="'Pending'"
