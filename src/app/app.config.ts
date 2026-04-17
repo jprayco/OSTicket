@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, effect, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import {
   provideKeycloak,
@@ -7,11 +7,15 @@ import {
   UserActivityService,
   includeBearerTokenInterceptor,
   INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+  KEYCLOAK_EVENT_SIGNAL,
+  KeycloakEventType,
 } from 'keycloak-angular';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { environment as env } from '../environments/environment';
+
+import { ChatService } from './service/api/chat-service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -44,6 +48,20 @@ export const appConfig: ApplicationConfig = {
         }),
       ],
       providers: [AutoRefreshTokenService, UserActivityService],
+    }),
+    provideAppInitializer(() => {
+      const keycloakSignal = inject(KEYCLOAK_EVENT_SIGNAL);
+      const chatService = inject(ChatService);
+
+      effect(() => {
+        const event = keycloakSignal();
+        if (
+          event.type === KeycloakEventType.TokenExpired ||
+          event.type === KeycloakEventType.AuthLogout
+        ) {
+          chatService.clearSession();
+        }
+      });
     }),
   ],
 };

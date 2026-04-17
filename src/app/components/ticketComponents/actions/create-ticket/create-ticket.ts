@@ -13,6 +13,7 @@ import { closeModal } from '../../../../service/util/close-modal.util';
 export class CreateTicket {
   private fb = inject(FormBuilder);
   ticketService = inject(TicketService);
+  isSubmitting = false;
 
   form = this.fb.group({
     company: ['', Validators.required],
@@ -29,6 +30,8 @@ export class CreateTicket {
   onLoading = output<boolean>();
 
   onSubmit() {
+    if (this.isSubmitting) return; // block second call
+    this.isSubmitting = true;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -61,6 +64,7 @@ export class CreateTicket {
     this.ticketService.createTicket(formData).subscribe({
       next: (res) => {
         console.log(res);
+        this.isSubmitting = false;
         this.form.reset();
         this.onSuccess.emit('Ticket Created');
         this.onLoading.emit(false);

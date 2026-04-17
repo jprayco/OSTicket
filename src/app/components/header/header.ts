@@ -1,6 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import Keycloak from 'keycloak-js';
+import { ChatService } from '../../service/api/chat-service';
 
 @Component({
   selector: 'app-header',
@@ -11,6 +12,7 @@ import Keycloak from 'keycloak-js';
 export class Header {
   router = inject(Router);
   private keycloak = inject(Keycloak); // ← inject directly, no custom service needed
+  private chatService = inject(ChatService);
 
   get username(): string {
     return this.keycloak.tokenParsed?.['name'] ?? 'Guest';
@@ -56,5 +58,6 @@ export class Header {
 
   logout() {
     this.keycloak.logout({ redirectUri: 'http://localhost:4200' });
+    this.chatService.clearSession();
   }
 }
