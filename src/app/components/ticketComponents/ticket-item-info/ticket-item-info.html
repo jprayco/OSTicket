@@ -142,7 +142,7 @@
       </div>
       <div>
         <span class="fw-bold text-blue">Assigned To : </span>
-        <span> {{ ticket()?.assignedTo?.at(0)?.user?.name ?? 'Not Assigned' }} </span>
+        <span> {{ ticket()?.assignedTo?.find(a => a.owner === 1)?.user?.name ?? 'Not Assigned' }} </span>
       </div>
       <div>
         <span class="fw-bold text-blue">Assignment Time :</span>

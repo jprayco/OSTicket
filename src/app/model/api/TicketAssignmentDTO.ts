@@ -5,4 +5,5 @@ export interface TicketAssignmentDTO {
   createdDate: string;
   ticketId: number;
   user: UserDTO;
+  owner:number;
 }

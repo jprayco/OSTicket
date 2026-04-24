@@ -29,11 +29,15 @@ export class TicketService {
     return this.http.post(`${this.API_URL}/ticket/acknowledge`, data);
   }
 
+  escalateTicket(data: any) {
+    return this.http.post(`${this.API_URL}/ticket/escalate`, data);
+  }
+
   updateStatus(data: any) {
     return this.http.post(`${this.API_URL}/ticket/update-status`, data);
   }
 
-  countTicket(status: string): Observable<number>  {
+  countTicket(status: string): Observable<number> {
     return this.http.get<any>(`${this.API_URL}/ticket/count`, {
       params: { status },
     });

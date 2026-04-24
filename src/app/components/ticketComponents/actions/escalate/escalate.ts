@@ -57,10 +57,10 @@ export class Escalate {
     };
 
     console.log('payload : ', payload);
-    /* this.onLoading.emit(true);
+    this.onLoading.emit(true);
     closeModal('escalate');
 
-    this.ticketService.acknowledgeTicket(payload).subscribe({
+    this.ticketService.escalateTicket(payload).subscribe({
       next: (res) => {
         console.log(res);
         this.onSuccess.emit('Ticket Escalated!');
@@ -71,6 +71,6 @@ export class Escalate {
         this.onError.emit('Failed to escalate ticket. Please try again.');
         this.onLoading.emit(false);
       },
-    }); */
+    });
   }
 }
