@@ -1,8 +1,101 @@
 <app-layout>
-  <div class="mt-3">
-    <div class="d-flex justify-content-around">
-      <app-sla-chart />
-      <app-consultant-chart />
+  <div class="p-5">
+    <div class="card-outline">
+      <div class="text-center fs-5 font-weight-bolder">SLA Grade</div>
+      <hr />
+      <div class="row">
+        <div class="col-4">
+          <div class="text-center card-container">
+            <div class="fs-5 font-weight-bolder">Monthly</div>
+            <div><span class="text-success fs-1">80%</span></div>
+            <div>
+              <small><i class="bi bi-arrow-up text-success"></i> 5% higher</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="text-center card-container">
+            <div class="fs-5 font-weight-bolder">Quarterly</div>
+            <div><span class="text-warning fs-1">79%</span></div>
+            <div>
+              <small><i class="bi bi-arrow-down text-danger"></i> 5% higher</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="text-center card-container">
+            <div class="fs-5 font-weight-bolder">Anually</div>
+            <div><span class="text-success fs-1">80%</span></div>
+            <div>
+              <small><i class="bi bi-arrow-up text-success"></i> 5% higher</small>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <div class="card-outline mt-3">
+      <div class="d-flex justify-content-center">
+        <app-sla-chart />
+      </div>
+    </div>
+    <div class="mt-3">
+      <div class="row">
+        <div class="col-5 card-outline">
+          <div>
+            <h6>Consultant Grades</h6>
+            <hr>
+            <div class="my-1">
+              <div class="d-flex justify-content-between">
+                <small>Consultant 1</small> <small>80%</small>
+              </div>
+              <div class="percentage-container">
+                <div class="percentage-bar"></div>
+              </div>
+            </div>
+            <div class="my-1">
+              <div class="d-flex justify-content-between">
+                <small>Consultant 2</small> <small>80%</small>
+              </div>
+              <div class="percentage-container">
+                <div class="percentage-bar"></div>
+              </div>
+            </div>
+            <div class="my-1">
+              <div class="d-flex justify-content-between">
+                <small>Consultant 3</small> <small>80%</small>
+              </div>
+              <div class="percentage-container">
+                <div class="percentage-bar"></div>
+              </div>
+            </div>
+            <div class="my-1">
+              <div class="d-flex justify-content-between">
+                <small>Consultant 4</small> <small>80%</small>
+              </div>
+              <div class="percentage-container">
+                <div class="percentage-bar"></div>
+              </div>
+            </div>
+            <div class="my-1">
+              <div class="d-flex justify-content-between">
+                <small>Consultant 5</small> <small>80%</small>
+              </div>
+              <div class="percentage-container">
+                <div class="percentage-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-7">
+          <div class="d-flex justify-content-center">
+            <app-consultant-chart />
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div>
+      <app-sla-grade />
+    </div> -->
   </div>
 </app-layout>

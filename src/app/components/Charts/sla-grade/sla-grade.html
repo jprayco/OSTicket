@@ -1,0 +1,5 @@
+<div style="width: 300px" class="d-flex justify-content-center">
+  @if (barChartData | async; as chartData) {
+    <canvas baseChart [data]="chartData" [options]="barChartOptions" type="pie"> </canvas>
+  }
+</div>

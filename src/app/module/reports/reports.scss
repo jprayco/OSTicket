@@ -1,0 +1,25 @@
+.card-outline {
+  border: 1px solid #dbdbdb;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.card-container {
+  padding: 1rem;
+  text-align: center;
+  border-radius: 15px;
+  font-weight: bold;
+}
+
+.percentage-container {
+  height: 10px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dbdbdb;
+}
+
+.percentage-bar {
+  height: 10px;
+  width: 80%;
+  background-color: #196887;
+}

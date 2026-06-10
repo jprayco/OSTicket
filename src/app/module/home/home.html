@@ -1,18 +1,107 @@
-<!-- @switch (user_role) {
-  @case ('Admin') {
-    <app-admin-home />
-  }
-  @case ('Helpdesk') {
-    <app-help-desk-home />
-  }
-  @case ('Consultant') {
-    <app-help-desk-home />
-  }
-  @case ('Client') {
-    <app-help-desk-home />
-  }
-  @default {
-    <p>Unknown user role</p>
-  }
-} -->
-<app-help-desk-home />
+<app-layout>
+  <div class="p-3">
+    <div class="d-flex justify-content-center mt-3">
+      <app-ticket-cards-header
+        [name]="'New Ticket'"
+        [ticketCount]="newTicket()"
+        [cardColor]="'card-outline'"
+      />
+      <app-ticket-cards-header
+        [name]="'Pending'"
+        [ticketCount]="pending()"
+        [cardColor]="'card-blue'"
+      />
+      <app-ticket-cards-header
+        [name]="'Resolved'"
+        [ticketCount]="resolved()"
+        [cardColor]="'card-yellow'"
+      />
+      <app-ticket-cards-header
+        [name]="'Closed'"
+        [ticketCount]="closed()"
+        [cardColor]="'card-green'"
+      />
+      <app-ticket-cards-header [name]="'Failed'" [ticketCount]="0" [cardColor]="'card-red'" />
+    </div>
+
+    @if (user_role != 'Client') {
+      <div class="mt-3">
+        <div class="d-flex justify-content-around">
+          <app-sla-chart />
+          <app-consultant-chart />
+        </div>
+      </div>
+    }
+
+    <div>
+      <hr />
+      <div class="d-flex justify-content-between">
+        <h5>Priority</h5>
+        <span>See All ></span>
+      </div>
+      <div class="card-container">
+        <app-ticket-card
+          [title]="'Server Down'"
+          [client]="'DOT'"
+          [priority]="'Very High'"
+          [failingDate]="'March 3, 2026'"
+          [ticketNumber]="'DOT-1'"
+          [ticketClass]="'Incident'"
+          ticketStatus="Pending"
+        />
+        <app-ticket-card
+          [title]="'Server Down'"
+          [client]="'DOT'"
+          [priority]="'Medium'"
+          [failingDate]="'March 3, 2026'"
+          [ticketNumber]="'DOT-1'"
+          [ticketClass]="'Incident'"
+          ticketStatus="Pending"
+        />
+        <app-ticket-card
+          [title]="'Server Down'"
+          [client]="'DOT'"
+          [priority]="'High'"
+          [failingDate]="'March 3, 2026'"
+          [ticketNumber]="'DOT-1'"
+          [ticketClass]="'Change Request'"
+          ticketStatus="Pending"
+        />
+        <app-ticket-card
+          [title]="'Server Down'"
+          [client]="'DOT'"
+          [priority]="'Low'"
+          [failingDate]="'March 3, 2026'"
+          [ticketNumber]="'DOT-1'"
+          [ticketClass]="'Incident'"
+          ticketStatus="Pending"
+        />
+      </div>
+      <hr />
+      <div class="d-flex justify-content-between">
+        <h5>Less Priority</h5>
+        <span>See All ></span>
+      </div>
+      <div class="card-container">
+        <app-ticket-card
+          [title]="'Server Down'"
+          [client]="'DOT'"
+          [priority]="'Low'"
+          [failingDate]="'March 3, 2026'"
+          [ticketNumber]="'DOT-1'"
+          [ticketClass]="'Change Request'"
+          ticketStatus="Pending"
+        />
+        <app-ticket-card
+          [title]="'Server Down'"
+          [client]="'DOT'"
+          [priority]="'Low'"
+          [failingDate]="'March 3, 2026'"
+          [ticketNumber]="'DOT-1'"
+          [ticketClass]="'Incident'"
+          ticketStatus="Pending"
+        />
+      </div>
+    </div>
+  </div>
+</app-layout>

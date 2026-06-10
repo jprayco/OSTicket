@@ -138,7 +138,12 @@
       />
     }
     @if (hasAccess(nav_logs_user_role)) {
-      <app-sidebar-item [itemName]="'Logs'" [itemIcon]="'bi bi-card-list'" [navLink]="'/logs'" />
+      <app-sidebar-item 
+      [itemName]="'Logs'" 
+      [itemIcon]="'bi bi-card-list'" 
+      [navLink]="'/logs'"
+      [className]="'sidebar-item'"
+       />
     }
   </div>
 </div>
