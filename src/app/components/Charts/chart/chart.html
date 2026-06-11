@@ -1,0 +1,12 @@
+<div [style.width.px]="chartWidth()">
+  @if (chartData$(); as data$) {
+    @if (data$ | async; as chartData) {
+      <canvas
+        baseChart
+        [data]="chartData"
+        [options]="chartOptions()"
+        [type]="chartType()"
+      ></canvas>
+    }
+  }
+</div>

@@ -1,9 +1,8 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { ChartData, ChartOptions } from 'chart.js';
-import { BaseChartDirective } from 'ng2-charts';
+import { Component, inject, input } from '@angular/core';
 import { ReportService } from '../../../service/api/report-service';
-import { AsyncPipe } from '@angular/common';
 import { map, Observable } from 'rxjs';
+import { ChartData, ChartOptions } from 'chart.js';
+import { Chart } from "../../Charts/chart/chart";
 
 interface SlaMonthData {
   year: number;
@@ -14,13 +13,14 @@ interface SlaMonthData {
 }
 
 @Component({
-  selector: 'app-sla-chart',
-  imports: [BaseChartDirective, AsyncPipe],
-  templateUrl: './sla-chart.html',
-  styleUrl: './sla-chart.scss',
+  selector: 'app-sla-overview',
+  imports: [Chart],
+  templateUrl: './sla-overview.html',
+  styleUrl: './sla-overview.scss',
 })
-export class SlaChart {
+export class SlaOverview {
   slaService = inject(ReportService);
+  chartWidth = input<number>(500);
 
   private monthNames = [
     'January',
@@ -37,7 +37,7 @@ export class SlaChart {
     'December',
   ];
 
-  barChartData$: Observable<ChartData<'line'>> = this.slaService.getSLAperMonth().pipe(
+  slaOverViewChartData: Observable<ChartData<'line'>> = this.slaService.getSLAperMonth().pipe(
     map((data: SlaMonthData[]) => {
       const currentYear = new Date().getFullYear();
 
@@ -53,18 +53,6 @@ export class SlaChart {
         fullYear[d.month - 1] = d;
       });
 
-      // Gradient factory — call once per dataset
-      const createGradient = (
-        ctx: CanvasRenderingContext2D,
-        colorTop: string,
-        colorBottom: string,
-      ) => {
-        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-        gradient.addColorStop(0, colorTop);
-        gradient.addColorStop(1, colorBottom);
-        return gradient;
-      };
-
       return {
         labels: this.monthNames.map((name) => `${name} ${currentYear}`),
         datasets: [
@@ -72,12 +60,7 @@ export class SlaChart {
             label: 'Passed',
             data: fullYear.map((d) => d.passed),
             borderColor: 'rgba(76, 175, 80, 1)',
-            backgroundColor: (context: any) => {
-              const chart = context.chart;
-              const { ctx, chartArea } = chart;
-              if (!chartArea) return 'transparent';
-              return createGradient(ctx, 'rgba(76, 175, 80, 0.5)', 'rgba(76, 175, 80, 0)');
-            },
+            backgroundColor: 'rgba(63, 241, 90, 0.2)',
             fill: true,
             tension: 0.4,
           },
@@ -85,12 +68,7 @@ export class SlaChart {
             label: 'Failed',
             data: fullYear.map((d) => d.failed),
             borderColor: 'rgba(244, 67, 54, 1)',
-            backgroundColor: (context: any) => {
-              const chart = context.chart;
-              const { ctx, chartArea } = chart;
-              if (!chartArea) return 'transparent';
-              return createGradient(ctx, 'rgba(244, 67, 54, 0.5)', 'rgba(244, 67, 54, 0)');
-            },
+            backgroundColor: 'rgba(239, 88, 61, 0.2)',
             fill: true,
             tension: 0.4,
           },
@@ -99,7 +77,7 @@ export class SlaChart {
     }),
   );
 
-  barChartOptions: ChartOptions<'line'> = {
+  slaOverViewChartOptions: ChartOptions<'line'> = {
     responsive: true,
     plugins: {
       legend: { display: true },

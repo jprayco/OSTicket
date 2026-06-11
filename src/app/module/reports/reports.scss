@@ -2,6 +2,7 @@
   border: 1px solid #dbdbdb;
   border-radius: 10px;
   padding: 10px;
+  box-shadow: 3px 3px 10px #dbdbdb;
 }
 
 .card-container {
@@ -16,10 +17,17 @@
   display: flex;
   align-items: center;
   border: 1px solid #dbdbdb;
+  border-radius: 15px;
 }
 
 .percentage-bar {
   height: 10px;
   width: 80%;
   background-color: #196887;
+  border-radius: 15px;
+}
+
+
+.fw-bold{
+  font-weight: bold;
 }

@@ -1,0 +1,98 @@
+<app-layout>
+  <div class="cal-wrap">
+    <!-- ── Header ── -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h5 class="mb-0 fw-semibold">{{ currentMonthLabel() }}</h5>
+      <div class="d-flex gap-2">
+        <button
+          class="btn btn-sm btn-outline-secondary"
+          (click)="prevMonth()"
+          aria-label="Previous month"
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary" (click)="goToday()">Today</button>
+        <button
+          class="btn btn-sm btn-outline-secondary"
+          (click)="nextMonth()"
+          aria-label="Next month"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Weekday labels ── -->
+    <div class="weekday-row">
+      @for (day of weekdays; track day) {
+        <div class="weekday-label">{{ day }}</div>
+      }
+    </div>
+
+    <!-- ── Calendar grid ── -->
+    <div class="cal-grid">
+      @for (day of calendarDays(); track trackByDate($index, day)) {
+        <div class="cal-day" [class.other-month]="!day.isCurrentMonth" [class.today]="day.isToday">
+          <span class="day-number">{{ day.dayNumber }}</span>
+
+          <div class="tickets-list">
+            @for (ticket of visibleTickets(day.tickets); track trackById($index, ticket)) {
+              <div
+                class="ticket ticket--{{ ticket.priority }}"
+                (mouseenter)="showTooltip($event, ticket)"
+                (mouseleave)="hideTooltip()"
+              >
+                <i class="bi bi-ticket-perforated me-1"></i>{{ ticket.id }}
+              </div>
+            }
+
+            @if (extraCount(day.tickets) > 0) {
+              <span class="more-pill">+{{ extraCount(day.tickets) }} more</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- ── Legend ── -->
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-3 pt-3 border-top">
+      <span class="text-secondary fw-semibold" style="font-size: 12px">Priority:</span>
+      @for (
+        item of [
+          { key: 'high', label: 'High' },
+          { key: 'medium', label: 'Medium' },
+          { key: 'low', label: 'Low' },
+          { key: 'feature', label: 'Feature' },
+        ];
+        track item.key
+      ) {
+        <div
+          class="d-flex align-items-center gap-1"
+          style="font-size: 12px; color: var(--bs-secondary-color)"
+        >
+          <span class="legend-dot legend-dot--{{ item.key }}"></span>
+          {{ item.label }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- ── Tooltip (fixed, outside grid flow) ── -->
+  @if (tooltip(); as tip) {
+    <div class="ticket-tooltip" [style.left.px]="tip.x" [style.top.px]="tip.y">
+      <p class="tooltip-id mb-1">{{ tip.ticket.id }}</p>
+      <p class="tooltip-title mb-2">{{ tip.ticket.title }}</p>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="badge priority-badge priority-badge--{{ tip.ticket.priority }}">
+          {{ tip.ticket.priority }}
+        </span>
+        <span class="tooltip-meta">
+          <i class="bi bi-person me-1"></i>{{ tip.ticket.assignee }}
+        </span>
+        <span class="tooltip-meta">
+          <i class="bi bi-calendar3 me-1"></i>{{ tip.ticket.dueDate }}
+        </span>
+      </div>
+    </div>
+  }
+</app-layout>

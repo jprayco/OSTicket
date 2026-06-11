@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ConsultantChart } from './consultant-chart';
+import { MonthlyGradeChart } from './monthly-grade-chart';
 
-describe('ConsultantChart', () => {
-  let component: ConsultantChart;
-  let fixture: ComponentFixture<ConsultantChart>;
+describe('MonthlyGradeChart', () => {
+  let component: MonthlyGradeChart;
+  let fixture: ComponentFixture<MonthlyGradeChart>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ConsultantChart]
+      imports: [MonthlyGradeChart]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ConsultantChart);
+    fixture = TestBed.createComponent(MonthlyGradeChart);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -157,6 +157,12 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'calendar',
+    loadComponent: () => {
+      return import('./module/calendar/calendar').then((m) => m.Calendar);
+    },
+  },
+  {
     path: '**',
     loadComponent: () => {
       return import('./module/not-found/not-found').then((m) => m.NotFound);

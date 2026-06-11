@@ -8,12 +8,12 @@ import Keycloak from 'keycloak-js';
 import { AdminHome } from "../../components/homeComponents/admin-home/admin-home";
 import { ClientHome } from "../../components/homeComponents/client-home/client-home";
 import { TicketService } from '../../service/api/ticket-service';
-import { SlaChart } from "../../components/Charts/sla-chart/sla-chart";
-import { ConsultantChart } from "../../components/Charts/consultant-chart/consultant-chart";
+import { SlaOverview } from "../../components/reports/sla-overview/sla-overview";
+import { ConsultantPendingTickets } from "../../components/reports/consultant-pending-tickets/consultant-pending-tickets";
 
 @Component({
   selector: 'app-home',
-  imports: [Layout,TicketCards, SlaChart, ConsultantChart, TicketCard],
+  imports: [Layout, TicketCards, TicketCard, SlaOverview, ConsultantPendingTickets],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

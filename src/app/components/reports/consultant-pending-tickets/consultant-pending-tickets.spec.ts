@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SlaChart } from './sla-chart';
+import { ConsultantPendingTickets } from './consultant-pending-tickets';
 
-describe('SlaChart', () => {
-  let component: SlaChart;
-  let fixture: ComponentFixture<SlaChart>;
+describe('ConsultantPendingTickets', () => {
+  let component: ConsultantPendingTickets;
+  let fixture: ComponentFixture<ConsultantPendingTickets>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SlaChart]
+      imports: [ConsultantPendingTickets]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SlaChart);
+    fixture = TestBed.createComponent(ConsultantPendingTickets);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,0 +1,181 @@
+// ─── Grid layout ──────────────────────────────────────────────────────────────
+
+.cal-wrap {
+  padding: 1.25rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.weekday-label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 0;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+// ─── Day cell ─────────────────────────────────────────────────────────────────
+
+.cal-day {
+  min-height: 90px;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  padding: 8px;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--bs-border-color-translucent);
+    box-shadow: 0 0 0 1px var(--bs-border-color);
+  }
+
+  &.other-month {
+    background: var(--bs-secondary-bg);
+    opacity: 0.55;
+  }
+
+  &.today {
+    border-color: var(--bs-primary);
+    border-width: 2px;
+
+    .day-number {
+      color: var(--bs-primary);
+      font-weight: 700;
+    }
+  }
+}
+
+.day-number {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--bs-secondary-color);
+  margin-bottom: 5px;
+}
+
+// ─── Ticket chips ─────────────────────────────────────────────────────────────
+
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ticket {
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.15s, transform 0.1s;
+  line-height: 1.4;
+
+  &:hover {
+    opacity: 0.8;
+    transform: translateX(1px);
+  }
+
+  &--high {
+    background-color: #fcebeb;
+    color: #791f1f;
+  }
+
+  &--medium {
+    background-color: #faeeda;
+    color: #633806;
+  }
+
+  &--low {
+    background-color: #eaf3de;
+    color: #27500a;
+  }
+
+  &--feature {
+    background-color: #eeedfe;
+    color: #3c3489;
+  }
+}
+
+.more-pill {
+  font-size: 11px;
+  color: var(--bs-secondary-color);
+  padding: 2px 4px;
+  cursor: default;
+}
+
+// ─── Legend dots ──────────────────────────────────────────────────────────────
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+
+  &--high    { background: #fcebeb; border: 1px solid #f09595; }
+  &--medium  { background: #faeeda; border: 1px solid #fac775; }
+  &--low     { background: #eaf3de; border: 1px solid #c0dd97; }
+  &--feature { background: #eeedfe; border: 1px solid #cecbf6; }
+}
+
+// ─── Tooltip ──────────────────────────────────────────────────────────────────
+
+.ticket-tooltip {
+  position: fixed;
+  z-index: 1080;
+  pointer-events: none;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 10px 14px;
+  min-width: 210px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+}
+
+.tooltip-id {
+  font-weight: 600;
+  color: var(--bs-body-color);
+}
+
+.tooltip-title {
+  color: var(--bs-secondary-color);
+  font-size: 12px;
+}
+
+.tooltip-meta {
+  font-size: 12px;
+  color: var(--bs-secondary-color);
+}
+
+// ─── Priority badges ──────────────────────────────────────────────────────────
+
+.priority-badge {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+  border-radius: 4px;
+
+  &--high    { background-color: #fcebeb !important; color: #791f1f !important; }
+  &--medium  { background-color: #faeeda !important; color: #633806 !important; }
+  &--low     { background-color: #eaf3de !important; color: #27500a !important; }
+  &--feature { background-color: #eeedfe !important; color: #3c3489 !important; }
+}
