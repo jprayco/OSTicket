@@ -3,11 +3,12 @@ import { ReportService } from '../../../service/api/report-service';
 import { map, Observable } from 'rxjs';
 import { ChartData, ChartOptions } from 'chart.js';
 import { UserDTO } from '../../../model/api/UserDTO';
-import { Chart } from "../../Charts/chart/chart";
+import { Chart } from '../../Charts/chart/chart';
+import { currentMonthRange } from '../../../service/util/currentMonthRage.util';
 
 interface ConsultantPendingTicketData {
-  user: UserDTO;
-  pendingCount: number;
+  consultant: UserDTO;
+  pending: number;
 }
 
 @Component({
@@ -21,14 +22,14 @@ export class ConsultantPendingTickets {
   chartWidth = input<number>(500);
 
   cptChartData: Observable<ChartData<'bar'>> = this.reportService
-    .getConsultantPendingTickets()
+    .getConsultantTicketOverview(currentMonthRange().from, currentMonthRange().to)
     .pipe(
       map((data: ConsultantPendingTicketData[]) => ({
-        labels: data.map((d) => `${d.user.firstName}`),
+        labels: data.map((d) => `${d.consultant.firstName}`),
         datasets: [
           {
             label: 'Pending Tickets',
-            data: data.map((d) => d.pendingCount),
+            data: data.map((d) => d.pending),
             backgroundColor: 'rgba(76, 163, 175, 0.8)',
           },
         ],

@@ -1,17 +1,38 @@
-import { Component, computed, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  HostListener,
+  inject,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { Layout } from '../../components/layout/layout';
 import { CalendarDay, Ticket } from './ticket.model';
 import { CalendarService } from './calendar.service';
 
 const MONTHS = [
-  'January','February','March','April','May','June',
-  'July','August','September','October','November','December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 function toDateKey(date: Date): string {
-  return date.toISOString().slice(0, 10);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 @Component({
   selector: 'app-calendar',
@@ -26,9 +47,7 @@ export class Calendar {
 
   // ─── Navigation state ────────────────────────────────────────────────────────
   private today = new Date();
-  private _currentMonth = signal(
-    new Date(this.today.getFullYear(), this.today.getMonth(), 1)
-  );
+  private _currentMonth = signal(new Date(this.today.getFullYear(), this.today.getMonth(), 1));
 
   readonly currentMonthLabel = computed(() => {
     const d = this._currentMonth();
@@ -43,33 +62,54 @@ export class Calendar {
     const ticketMap = this.calendarService.ticketMap();
     const todayKey = toDateKey(this.today);
 
-    const firstWeekday  = new Date(y, m, 1).getDay();
-    const daysInMonth   = new Date(y, m + 1, 0).getDate();
-    const daysInPrev    = new Date(y, m, 0).getDate();
+    const firstWeekday = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const daysInPrev = new Date(y, m, 0).getDate();
 
     const days: CalendarDay[] = [];
 
     // Trailing days of previous month
     for (let i = 0; i < firstWeekday; i++) {
-      const d    = daysInPrev - firstWeekday + 1 + i;
+      const d = daysInPrev - firstWeekday + 1 + i;
       const date = new Date(y, m - 1, d);
-      const key  = toDateKey(date);
-      days.push({ date, dateKey: key, dayNumber: d, isCurrentMonth: false, isToday: key === todayKey, tickets: ticketMap[key] ?? [] });
+      const key = toDateKey(date);
+      days.push({
+        date,
+        dateKey: key,
+        dayNumber: d,
+        isCurrentMonth: false,
+        isToday: key === todayKey,
+        tickets: ticketMap[key] ?? [],
+      });
     }
 
     // Current month
     for (let d = 1; d <= daysInMonth; d++) {
       const date = new Date(y, m, d);
-      const key  = toDateKey(date);
-      days.push({ date, dateKey: key, dayNumber: d, isCurrentMonth: true,  isToday: key === todayKey, tickets: ticketMap[key] ?? [] });
+      const key = toDateKey(date);
+      days.push({
+        date,
+        dateKey: key,
+        dayNumber: d,
+        isCurrentMonth: true,
+        isToday: key === todayKey,
+        tickets: ticketMap[key] ?? [],
+      });
     }
 
     // Leading days of next month to fill 42-cell grid
     const remaining = 42 - days.length;
     for (let d = 1; d <= remaining; d++) {
       const date = new Date(y, m + 1, d);
-      const key  = toDateKey(date);
-      days.push({ date, dateKey: key, dayNumber: d, isCurrentMonth: false, isToday: key === todayKey, tickets: ticketMap[key] ?? [] });
+      const key = toDateKey(date);
+      days.push({
+        date,
+        dateKey: key,
+        dayNumber: d,
+        isCurrentMonth: false,
+        isToday: key === todayKey,
+        tickets: ticketMap[key] ?? [],
+      });
     }
 
     return days;
@@ -97,11 +137,11 @@ export class Calendar {
 
   // ─── Navigation ──────────────────────────────────────────────────────────────
   prevMonth(): void {
-    this._currentMonth.update(d => new Date(d.getFullYear(), d.getMonth() - 1, 1));
+    this._currentMonth.update((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1));
   }
 
   nextMonth(): void {
-    this._currentMonth.update(d => new Date(d.getFullYear(), d.getMonth() + 1, 1));
+    this._currentMonth.update((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1));
   }
 
   goToday(): void {

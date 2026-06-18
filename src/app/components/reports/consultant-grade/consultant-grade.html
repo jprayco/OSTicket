@@ -1,0 +1,9 @@
+<div>
+  <div class="d-flex justify-content-between">
+    <small>{{name()}}</small>
+    <small>{{Math.round(grade())}}% </small>
+  </div>
+  <div class="percentage-container">
+    <div class="percentage-bar" [style.width.%]="grade()"></div>
+  </div>
+</div>

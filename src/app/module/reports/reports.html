@@ -1,33 +1,57 @@
 <app-layout>
   <div class="p-3">
     <div class="card-outline">
-      <div class="text-center fs-5 fw-bold">{{getCurrentDate()}} SLA Grade</div>
+      <div class="text-center fs-5 fw-bold">{{ getCurrentDate() }} SLA Grade</div>
       <hr />
       <div class="row">
         <div class="col-4">
           <div class="text-center card-container">
             <div class="fs-5">Monthly</div>
-            <div><span class="text-success fs-1">80</span></div>
             <div>
-              <small><i class="bi bi-arrow-up text-success"></i> 5% higher</small>
+              <span class="{{ gradeDiffMeta(SLAGrade().lastMonthDiff).colorClass }} fs-1"
+                >{{ SLAGrade().currentGradeMonthly ?? 0 | number: '1.2-2' }}
+              </span>
+            </div>
+            <div>
+              <small class="{{ gradeDiffMeta(SLAGrade().lastMonthDiff).colorClass }}">
+                <i class="bi {{ gradeDiffMeta(SLAGrade().lastMonthDiff).icon }}"></i>
+                <span>{{ SLAGrade().lastMonthDiff ?? 0 | number: '1.2-2' }}</span>
+                {{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).label }}
+              </small>
             </div>
           </div>
         </div>
         <div class="col-4">
           <div class="text-center card-container">
             <div class="fs-5">Quarterly</div>
-            <div><span class="text-warning fs-1">79</span></div>
             <div>
-              <small><i class="bi bi-arrow-down text-danger"></i> 5% higher</small>
+              <span class="{{ gradeDiffMeta(SLAGrade().lastQuarterDiff).colorClass }} fs-1"
+                >{{ SLAGrade().currentGradeQuarterly ?? 0 | number: '1.2-2' }}
+              </span>
+            </div>
+            <div>
+              <small class="{{ gradeDiffMeta(SLAGrade().lastQuarterDiff).colorClass }}">
+                <i class="bi {{ gradeDiffMeta(SLAGrade().lastQuarterDiff).icon }} "></i>
+                <span>{{ SLAGrade().lastQuarterDiff ?? 0 | number: '1.2-2' }}</span>
+                {{ gradeDiffMeta(SLAGrade().lastQuarterDiff).label }}
+              </small>
             </div>
           </div>
         </div>
         <div class="col-4">
           <div class="text-center card-container">
             <div class="fs-5">Anually</div>
-            <div><span class="text-success fs-1">80</span></div>
             <div>
-              <small><i class="bi bi-arrow-up text-success"></i> 5% higher</small>
+              <span class="{{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).colorClass }} fs-1"
+                >{{ SLAGrade().currentGradeAnnually ?? 0 | number: '1.2-2' }}
+              </span>
+            </div>
+            <div>
+              <small class="{{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).colorClass }}">
+                <i class="bi {{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).icon }} "></i>
+                <span>{{ SLAGrade().lastYearAnnualDiff ?? 0 | number: '1.2-2' }}</span>
+                {{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).label }}
+              </small>
             </div>
           </div>
         </div>
@@ -42,16 +66,19 @@
     <div class="card-outline mt-3">
       <div class="text-center p-3 fw-bold">Consultants Ticket Overview</div>
       <div class="d-flex justify-content-end">
-        <div class="d-flex align-items-center">
-          <input type="date" class="form-control" />
-          <div> - </div>
-          <input type="date" class="form-control" />
-        </div>
+        <form class="d-flex align-items-center" [formGroup]="form" (ngSubmit)="onChange()">
+          <input type="date" formControlName="from" class="form-control" />
+          <div>-</div>
+          <input type="date" formControlName="to" class="form-control" (change)="onChange()" />
+        </form>
       </div>
       <div class="row p-0 m-0">
         <div class="col-8 p-0 m-0">
           <div class="d-flex justify-content-center">
-            <app-consultant-ticket-status [chartWidth]="800" />
+            <app-consultant-ticket-status
+              [chartWidth]="800"
+              [ticketOverview]="consultantTicketOverview()"
+            />
           </div>
         </div>
         <div class="col-4 p-0 m-0 d-flex justify-content-center align-items-center">
@@ -59,57 +86,15 @@
             <div class="text-center fw-bold">
               <small>Consultant Grade</small>
             </div>
-            <div>
-              <div class="d-flex justify-content-between">
-                <small>Consultant 1</small>
-                <small>80</small>
-              </div>
-              <div class="percentage-container">
-                <div class="percentage-bar"></div>
-              </div>
-            </div>
-            <div>
-              <div class="d-flex justify-content-between">
-                <small>Consultant 2</small>
-                <small>80</small>
-              </div>
-              <div class="percentage-container">
-                <div class="percentage-bar"></div>
-              </div>
-            </div>
-            <div>
-              <div class="d-flex justify-content-between">
-                <small>Consultant 3</small>
-                <small>80</small>
-              </div>
-              <div class="percentage-container">
-                <div class="percentage-bar"></div>
-              </div>
-            </div>
+            @for (con of consultantTicketOverview(); track $index) {
+              <app-consultant-grade
+                [name]="con.consultant.firstName"
+                [grade]="con.gradePercentage"
+              />
+            }
           </div>
         </div>
       </div>
     </div>
-
-    <!--     <div class="card-outline mt-3">
-      <div class="text-center m-3 fs-5 fw-bold">{{ getCurrentDate() }}</div>
-      <div class="row">
-        <div class="col-6">
-          <div class="d-flex justify-content-center align-items-center">
-            <app-consultant-pending-tickets [chartWidth]="500" />
-          </div>
-        </div>
-        <div class="col-6">
-          <div>
-            <app-chart
-              [chartData$]="monthlyChartData$"
-              [chartOptions]="monthlyChartOptions"
-              chartType="bar"
-              [chartWidth]="500"
-            />
-          </div>
-        </div>
-      </div>
-    </div> -->
   </div>
 </app-layout>

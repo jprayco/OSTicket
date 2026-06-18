@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { environment as env } from '../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +13,17 @@ export class ReportService {
     return this.http.get<any>(`${this.API_URL}/sla/get-sla`);
   }
 
-  getConsultantPendingTickets(){
+  getConsultantPendingTickets() {
     return this.http.get<any>(`${this.API_URL}/sla/get-consultant-pending-ticket`);
+  }
+
+  getConsultantTicketOverview(from: string, to: string) {
+    return this.http.get<any>(`${this.API_URL}/sla/grades/all`, {
+      params: new HttpParams().set('from', from ?? '').set('to', to ?? ''),
+    });
+  }
+
+  getSLAGrade() {
+    return this.http.get<any>(`${this.API_URL}/sla/sla-grade`);
   }
 }
