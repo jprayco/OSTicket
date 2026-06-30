@@ -1,3 +1,5 @@
+import { TicketResponseDTO } from "../../model/api/TicketResponseDTO ";
+
 export type TicketPriority = 'high' | 'medium' | 'low' | 'feature';
 
 export interface Ticket {
@@ -14,5 +16,5 @@ export interface CalendarDay {
   dayNumber: number;
   isCurrentMonth: boolean;
   isToday: boolean;
-  tickets: Ticket[];
+  tickets: TicketResponseDTO[];
 }

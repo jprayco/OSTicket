@@ -4,6 +4,7 @@ import { Ticket } from './ticket.model';
 function daysFromNow(n: number): string {
   const d = new Date();
   d.setDate(d.getDate() + n);
+  console.log("getDate",d.toISOString())
   return d.toISOString().slice(0, 10);
 }
 

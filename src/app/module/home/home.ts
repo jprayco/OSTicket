@@ -5,11 +5,12 @@ import { TicketCard } from '../../components/ticketComponents/ticket-card/ticket
 import { ConsultantHome } from '../../components/homeComponents/consultant-home/consultant-home';
 import { HelpDeskHome } from '../../components/homeComponents/help-desk-home/help-desk-home';
 import Keycloak from 'keycloak-js';
-import { AdminHome } from "../../components/homeComponents/admin-home/admin-home";
-import { ClientHome } from "../../components/homeComponents/client-home/client-home";
+import { AdminHome } from '../../components/homeComponents/admin-home/admin-home';
+import { ClientHome } from '../../components/homeComponents/client-home/client-home';
 import { TicketService } from '../../service/api/ticket-service';
-import { SlaOverview } from "../../components/reports/sla-overview/sla-overview";
-import { ConsultantPendingTickets } from "../../components/reports/consultant-pending-tickets/consultant-pending-tickets";
+import { SlaOverview } from '../../components/reports/sla-overview/sla-overview';
+import { ConsultantPendingTickets } from '../../components/reports/consultant-pending-tickets/consultant-pending-tickets';
+import { TicketResponseDTO } from '../../model/api/TicketResponseDTO ';
 
 @Component({
   selector: 'app-home',
@@ -19,19 +20,20 @@ import { ConsultantPendingTickets } from "../../components/reports/consultant-pe
 })
 export class Home {
   private keycloak = inject(Keycloak);
-  user_role= this.keycloak.tokenParsed?.['resource_access']?.['web']?.['roles']?.[0] ?? [];
-  
+  user_role = this.keycloak.tokenParsed?.['resource_access']?.['web']?.['roles']?.[0] ?? [];
+
   ticketService = inject(TicketService);
   newTicket = signal<number>(0); // ✅ number not string
   pending = signal<number>(0);
   resolved = signal<number>(0);
   closed = signal<number>(0);
+  topPrioTickets = signal<TicketResponseDTO[]>([]);
+  lowPrioTickets = signal<TicketResponseDTO[]>([]);
 
   ngOnInit(): void {
     this.loadTicketCount();
-    console.log(this.keycloak.token)
-    console.log(this.keycloak.tokenParsed);
-    console.log(this.user_role)
+    this.loadUpcommingDueTickets('ASC', this.topPrioTickets);
+    this.loadUpcommingDueTickets('DESC', this.lowPrioTickets)
   }
 
   loadTicketCount(): void {
@@ -39,6 +41,17 @@ export class Home {
     this.countTicket('PENDING', this.pending);
     this.countTicket('RESOLVE', this.resolved);
     this.countTicket('CLOSED', this.closed);
+  }
+
+  loadUpcommingDueTickets(direction: string, target: WritableSignal<any[]>): void {
+    this.ticketService.topdueTickets(direction).subscribe({
+      next: (res) => {
+        target.set(res);
+      },
+      error: (err) => {
+        console.log(err);
+      },
+    });
   }
 
   countTicket(status: string, item: WritableSignal<number>): void {

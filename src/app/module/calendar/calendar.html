@@ -33,36 +33,44 @@
     <div class="cal-grid">
       @for (day of calendarDays(); track trackByDate($index, day)) {
         <div class="cal-day" [class.other-month]="!day.isCurrentMonth" [class.today]="day.isToday">
-          <span class="day-number">{{ day.dayNumber }}</span>
+          <app-modal-calendar-btn
+            [modalId]="'view-calendar'"
+            (click)="setSelected(day.tickets, day.dateKey)"
+          >
+            <span class="day-number">{{ day.dayNumber }}</span>
 
-          <div class="tickets-list">
-            @for (ticket of visibleTickets(day.tickets); track trackById($index, ticket)) {
-              <div
-                class="ticket ticket--{{ ticket.priority }}"
-                (mouseenter)="showTooltip($event, ticket)"
-                (mouseleave)="hideTooltip()"
-              >
-                <i class="bi bi-ticket-perforated me-1"></i>{{ ticket.id }}
-              </div>
-            }
-
-            @if (extraCount(day.tickets) > 0) {
-              <span class="more-pill">+{{ extraCount(day.tickets) }} more</span>
-            }
-          </div>
+            <div class="tickets-list">
+              @for (ticket of visibleTickets(day.tickets); track trackById($index, ticket)) {
+                <div>
+                  <div class="ticket ticket--{{ ticket.natureOfProblems.priority }}">
+                    <i class="bi bi-ticket-perforated me-1"></i
+                    >{{ truncateCode(ticket.ticketCode) }}
+                  </div>
+                </div>
+              }
+              @if (extraCount(day.tickets) > 0) {
+                <span class="more-pill">+{{ extraCount(day.tickets) }} more</span>
+              }
+            </div>
+          </app-modal-calendar-btn>
         </div>
       }
     </div>
-
+    <app-modal-form [modalId]="'view-calendar'" [title]="selectedDate()">
+      <app-ticket-list [tickets]="selectedTicket()" [modalId]="'view-calendar'" />
+      <div class="d-flex justify-content-end mt-3">
+        <button class="btn btn-secondary" (click)="_closeModal('view-calendar')">Close</button>
+      </div>
+    </app-modal-form>
     <!-- ── Legend ── -->
     <div class="d-flex flex-wrap align-items-center gap-3 mt-3 pt-3 border-top">
       <span class="text-secondary fw-semibold" style="font-size: 12px">Priority:</span>
       @for (
         item of [
+          { key: 'very_high', label: 'Very High' },
           { key: 'high', label: 'High' },
           { key: 'medium', label: 'Medium' },
           { key: 'low', label: 'Low' },
-          { key: 'feature', label: 'Feature' },
         ];
         track item.key
       ) {
@@ -76,23 +84,4 @@
       }
     </div>
   </div>
-
-  <!-- ── Tooltip (fixed, outside grid flow) ── -->
-  @if (tooltip(); as tip) {
-    <div class="ticket-tooltip" [style.left.px]="tip.x" [style.top.px]="tip.y">
-      <p class="tooltip-id mb-1">{{ tip.ticket.id }}</p>
-      <p class="tooltip-title mb-2">{{ tip.ticket.title }}</p>
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <span class="badge priority-badge priority-badge--{{ tip.ticket.priority }}">
-          {{ tip.ticket.priority }}
-        </span>
-        <span class="tooltip-meta">
-          <i class="bi bi-person me-1"></i>{{ tip.ticket.assignee }}
-        </span>
-        <span class="tooltip-meta">
-          <i class="bi bi-calendar3 me-1"></i>{{ tip.ticket.dueDate }}
-        </span>
-      </div>
-    </div>
-  }
 </app-layout>

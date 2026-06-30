@@ -13,6 +13,18 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'home/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
+    path: 'calendar/:id',
+    loadComponent: () => {
+      return import('./module/ticket-item-view/ticket-item-view').then((m) => m.TicketItemView);
+    },
+  },
+  {
     path: 'ticket/new-ticket',
     loadComponent: () => {
       return import('./module/ticket/ticket').then((m) => m.Ticket);

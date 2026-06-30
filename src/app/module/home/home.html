@@ -40,68 +40,23 @@
         <span>See All ></span>
       </div>
       <div class="card-container">
-        <app-ticket-card
-          [title]="'Server Down'"
-          [client]="'DOT'"
-          [priority]="'Very High'"
-          [failingDate]="'March 3, 2026'"
-          [ticketNumber]="'DOT-1'"
-          [ticketClass]="'Incident'"
-          ticketStatus="Pending"
-        />
-        <app-ticket-card
-          [title]="'Server Down'"
-          [client]="'DOT'"
-          [priority]="'Medium'"
-          [failingDate]="'March 3, 2026'"
-          [ticketNumber]="'DOT-1'"
-          [ticketClass]="'Incident'"
-          ticketStatus="Pending"
-        />
-        <app-ticket-card
-          [title]="'Server Down'"
-          [client]="'DOT'"
-          [priority]="'High'"
-          [failingDate]="'March 3, 2026'"
-          [ticketNumber]="'DOT-1'"
-          [ticketClass]="'Change Request'"
-          ticketStatus="Pending"
-        />
-        <app-ticket-card
-          [title]="'Server Down'"
-          [client]="'DOT'"
-          [priority]="'Low'"
-          [failingDate]="'March 3, 2026'"
-          [ticketNumber]="'DOT-1'"
-          [ticketClass]="'Incident'"
-          ticketStatus="Pending"
-        />
+        @for (top of topPrioTickets(); track $index) {
+          <app-ticket-card [ticket]="top" [cardWidth]="300" />
+        }
       </div>
-      <hr />
-      <div class="d-flex justify-content-between">
-        <h5>Less Priority</h5>
-        <span>See All ></span>
-      </div>
-      <div class="card-container">
-        <app-ticket-card
-          [title]="'Server Down'"
-          [client]="'DOT'"
-          [priority]="'Low'"
-          [failingDate]="'March 3, 2026'"
-          [ticketNumber]="'DOT-1'"
-          [ticketClass]="'Change Request'"
-          ticketStatus="Pending"
-        />
-        <app-ticket-card
-          [title]="'Server Down'"
-          [client]="'DOT'"
-          [priority]="'Low'"
-          [failingDate]="'March 3, 2026'"
-          [ticketNumber]="'DOT-1'"
-          [ticketClass]="'Incident'"
-          ticketStatus="Pending"
-        />
-      </div>
+
+      @if (lowPrioTickets().length != 0) {
+        <hr />
+        <div class="d-flex justify-content-between">
+          <h5>Less Priority</h5>
+          <span>See All ></span>
+        </div>
+        <div class="card-container">
+          @for (low of lowPrioTickets(); track $index) {
+            <app-ticket-card [ticket]="low" [cardWidth]="300" />
+          }
+        </div>
+      }
     </div>
   </div>
 </app-layout>

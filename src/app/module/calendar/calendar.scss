@@ -93,24 +93,24 @@
     transform: translateX(1px);
   }
 
-  &--high {
+  &--HIGH {
     background-color: #fcebeb;
     color: #791f1f;
   }
 
-  &--medium {
+  &--MEDIUM {
     background-color: #faeeda;
     color: #633806;
   }
 
-  &--low {
+  &--LOW {
     background-color: #eaf3de;
     color: #27500a;
   }
 
-  &--feature {
+  &--VERY_HIGH {
     background-color: #eeedfe;
-    color: #3c3489;
+    color: #fe0000;
   }
 }
 
@@ -133,7 +133,7 @@
   &--high    { background: #fcebeb; border: 1px solid #f09595; }
   &--medium  { background: #faeeda; border: 1px solid #fac775; }
   &--low     { background: #eaf3de; border: 1px solid #c0dd97; }
-  &--feature { background: #eeedfe; border: 1px solid #cecbf6; }
+  &--very_high { background: #efb0b0; border: 1px solid #fe0000; }
 }
 
 // ─── Tooltip ──────────────────────────────────────────────────────────────────

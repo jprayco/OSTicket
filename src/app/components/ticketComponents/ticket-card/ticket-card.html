@@ -1,17 +1,24 @@
-<div class="ticket-card">
+<div
+  class="ticket-card"
+  [style.width.px]="cardWidth()"
+  [routerLink]="[router.url, ticket()?.id]"
+  (click)="_closeModal('view-calendar')"
+>
   <div class="d-flex justify-content-between">
-    <small appPriorityTextColor [priority]="priority()"><i class="bi bi-circle-fill"></i> {{ priority() }}</small>
-    <small>{{ticketStatus()}} </small>
+    <small appPriorityTextColor [priority]="ticket()?.natureOfProblems?.priority ?? ''"
+      ><i class="bi bi-circle-fill"></i> {{ ticket()?.natureOfProblems?.priority }}</small
+    >
+    <small>{{ ticket()?.status }} </small>
   </div>
-  <div class="fw-bold">{{ title() }}</div>
-  <div>{{ client() }}</div>
+  <div class="fw-bold">{{ ticket()?.title }}</div>
+  <div>{{ ticket()?.company?.companyCode }}</div>
   <div>
-    <small class="fw-bold">{{ ticketClass() }} </small>
+    <small class="fw-bold">{{ ticket()?.classification?.name }} </small>
   </div>
   <div>
-    <small>Ticket Number : {{ ticketNumber() }}</small>
+    <small>Ticket Number : {{ ticket()?.ticketCode }}</small>
   </div>
   <div>
-    <small>Failing Date : {{ failingDate() }}</small>
+    <small>Due Date : {{ ticket()?.sla?.dueDate | date }}</small>
   </div>
 </div>

@@ -4,7 +4,7 @@ import { Directive, effect, ElementRef, inject, input } from '@angular/core';
   selector: '[appPriorityTextColor]',
 })
 export class PriorityTextColor {
-  priority = input('Low');
+  priority = input('LOW');
   el = inject(ElementRef);
 
   stylesEffect = effect(() => {

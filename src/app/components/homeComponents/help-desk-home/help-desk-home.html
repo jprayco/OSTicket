@@ -6,22 +6,26 @@
         [ticketCount]="newTicket()"
         [cardColor]="'card-outline'"
       />
-      <app-ticket-cards-header [name]="'Pending'" [ticketCount]="pending()" [cardColor]="'card-blue'" />
+      <app-ticket-cards-header
+        [name]="'Pending'"
+        [ticketCount]="pending()"
+        [cardColor]="'card-blue'"
+      />
       <app-ticket-cards-header
         [name]="'Resolved'"
         [ticketCount]="resolved()"
         [cardColor]="'card-yellow'"
       />
-      <app-ticket-cards-header [name]="'Closed'" [ticketCount]="closed()" [cardColor]="'card-green'" />
+      <app-ticket-cards-header
+        [name]="'Closed'"
+        [ticketCount]="closed()"
+        [cardColor]="'card-green'"
+      />
       <app-ticket-cards-header [name]="'Failed'" [ticketCount]="0" [cardColor]="'card-red'" />
     </div>
-
     <div class="mt-3">
-      <div class="d-flex justify-content-around">
-
-      </div>
+      <div class="d-flex justify-content-around"></div>
     </div>
-
     <div>
       <hr />
       <div class="d-flex justify-content-between">
@@ -29,7 +33,7 @@
         <span>See All ></span>
       </div>
       <div class="card-container">
-        <app-ticket-card
+        <!-- <app-ticket-card
           [title]="'Server Down'"
           [client]="'DOT'"
           [priority]="'Very High'"
@@ -64,7 +68,7 @@
           [ticketNumber]="'DOT-1'"
           [ticketClass]="'Incident'"
           ticketStatus="Pending"
-        />
+        /> -->
       </div>
       <hr />
       <div class="d-flex justify-content-between">
@@ -72,7 +76,7 @@
         <span>See All ></span>
       </div>
       <div class="card-container">
-        <app-ticket-card
+        <!-- <app-ticket-card
           [title]="'Server Down'"
           [client]="'DOT'"
           [priority]="'Low'"
@@ -89,7 +93,7 @@
           [ticketNumber]="'DOT-1'"
           [ticketClass]="'Incident'"
           ticketStatus="Pending"
-        />
+        /> -->
       </div>
     </div>
   </div>

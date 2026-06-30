@@ -1,0 +1,11 @@
+<div class="ticket-list">
+  @if (tickets().length > 0) {
+    @for (ticket of tickets(); track $index) {
+      <div class="d-flex justify-content-center">
+        <app-ticket-card [ticket]="ticket" [cardWidth]="440" />
+      </div>
+    }
+  } @else {
+    <div class="no-ticket">No ticket!</div>
+  }
+</div>
