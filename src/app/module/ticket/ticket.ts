@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Layout } from '../../components/layout/layout';
 import { TicketItem } from '../../components/ticketComponents/ticket-item/ticket-item';
-import { TicketNav } from '../../components/ticketComponents/ticket-nav/ticket-nav';
 import { ActionNav } from '../../components/action-nav/action-nav';
 import { TicketService } from '../../service/api/ticket-service';
 import { Pagination } from '../../components/pagination/pagination';
@@ -11,7 +10,7 @@ import { Alert } from '../../components/alert/alert';
 
 @Component({
   selector: 'app-ticket',
-  imports: [Layout, TicketItem, TicketNav, ActionNav, Pagination, Loading, Alert],
+  imports: [Layout, TicketItem, ActionNav, Pagination, Loading, Alert],
   templateUrl: './ticket.html',
   styleUrl: './ticket.scss',
 })

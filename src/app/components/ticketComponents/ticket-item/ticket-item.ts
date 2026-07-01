@@ -1,6 +1,5 @@
 import { Component, inject, input } from '@angular/core';
-import { TicketCard } from '../ticket-card/ticket-card';
-import { DatePipe, NgClass } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PriortyBorderTopColor } from '../../../directives/priorty-border-top-color';
 import { PriorityTextColor } from '../../../directives/priority-text-color';

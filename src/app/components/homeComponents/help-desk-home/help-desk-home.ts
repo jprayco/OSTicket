@@ -1,12 +1,11 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { Layout } from '../../layout/layout';
 import { TicketCards } from '../ticket-cards/ticket-cards';
-import { TicketCard } from '../../ticketComponents/ticket-card/ticket-card';
 import { TicketService } from '../../../service/api/ticket-service';
 
 @Component({
   selector: 'app-help-desk-home',
-  imports: [Layout, TicketCards, TicketCard],
+  imports: [Layout, TicketCards],
   templateUrl: './help-desk-home.html',
   styleUrl: './help-desk-home.scss',
 })

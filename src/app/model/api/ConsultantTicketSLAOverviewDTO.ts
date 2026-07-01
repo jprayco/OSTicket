@@ -1,4 +1,3 @@
-import { from } from "rxjs";
 import { UserDTO } from "./UserDTO";
 
 export interface ConsultantTicketSLAOverviewDTO {

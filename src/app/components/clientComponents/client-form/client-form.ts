@@ -1,12 +1,9 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, ElementRef, inject, input, output, signal, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, output } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClientService } from '../../../service/api/client-service';
 import { CommonModule } from '@angular/common';
 import { Input } from '../../form/input/input';
-import { Alert } from '../../alert/alert';
 import { closeModal } from '../../../service/util/close-modal.util';
-declare var bootstrap: any;
 
 @Component({
   selector: 'app-client-form',

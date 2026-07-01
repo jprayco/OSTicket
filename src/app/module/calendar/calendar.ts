@@ -1,18 +1,12 @@
 import {
   Component,
   computed,
-  HostListener,
   inject,
-  OnDestroy,
-  OnInit,
   signal,
 } from '@angular/core';
 import { Layout } from '../../components/layout/layout';
-import { CalendarDay, Ticket } from './ticket.model';
-import { CalendarService } from './calendar.service';
-import { TicketService } from '../../service/api/ticket-service';
+import { CalendarDay } from './ticket.model';
 import { TicketResponseDTO } from '../../model/api/TicketResponseDTO ';
-import { ModalButton } from '../../components/modal/modal-button/modal-button';
 import { ModalCalendarBtn } from '../../components/modal/modal-calendar-btn/modal-calendar-btn';
 import { ModalForm } from '../../components/modal/modal-form/modal-form';
 import { TicketList } from '../../components/calendar/ticket-list/ticket-list';
@@ -20,7 +14,6 @@ import { closeModal } from '../../service/util/close-modal.util';
 import { DatePipe } from '@angular/common';
 import { ReportService } from '../../service/api/report-service';
 import { HolidayService } from '../../service/api/holiday-service';
-import { sign } from 'chart.js/helpers';
 import { HolidayDTO } from '../../model/api/HolidayDTO';
 
 const MONTHS = [
@@ -49,7 +42,7 @@ function toDateKey(date: Date): string {
 }
 @Component({
   selector: 'app-calendar',
-  imports: [Layout, ModalButton, ModalCalendarBtn, ModalForm, TicketList],
+  imports: [Layout, ModalCalendarBtn, ModalForm, TicketList],
   providers: [DatePipe],
   templateUrl: './calendar.html',
   styleUrl: './calendar.scss',

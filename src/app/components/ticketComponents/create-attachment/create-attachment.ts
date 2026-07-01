@@ -1,5 +1,4 @@
 import { Component, input, signal } from '@angular/core';
-import { TicketAttachment } from '../ticket-attachment/ticket-attachment';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({

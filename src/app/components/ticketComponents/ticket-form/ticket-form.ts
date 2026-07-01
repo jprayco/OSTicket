@@ -1,5 +1,4 @@
-import { Component, inject, input, output, signal, WritableSignal } from '@angular/core';
-import { TicketAttachment } from '../ticket-attachment/ticket-attachment';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { CreateAttachment } from '../create-attachment/create-attachment';
 import { ClientService } from '../../../service/api/client-service';
 import { CategoryService } from '../../../service/api/category-service';

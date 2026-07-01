@@ -1,19 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
 import { Layout } from '../../components/layout/layout';
-import { TicketNav } from '../../components/ticketComponents/ticket-nav/ticket-nav';
 import { TicketItem } from '../../components/ticketComponents/ticket-item/ticket-item';
 import { ActionNav } from '../../components/action-nav/action-nav';
 import { Router } from '@angular/router';
-import { FormBuilder, Validators } from '@angular/forms';
 import { TicketService } from '../../service/api/ticket-service';
-import { closeModal } from '../../service/util/close-modal.util';
 import { Loading } from '../../components/loading/loading';
 import { Pagination } from '../../components/pagination/pagination';
 import { Alert } from '../../components/alert/alert';
 
 @Component({
   selector: 'app-ticket-cr',
-  imports: [Layout, TicketNav, TicketItem, Loading, ActionNav, Pagination, Alert],
+  imports: [Layout, TicketItem, Loading, ActionNav, Pagination, Alert],
   templateUrl: './ticket-cr.html',
   styleUrl: './ticket-cr.scss',
 })

@@ -1,10 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { ChartData, ChartOptions } from 'chart.js';
-import { combineLatest, filter, map, Observable, of, switchMap } from 'rxjs';
+import { Observable } from 'rxjs';
 import { Chart } from '../../Charts/chart/chart';
-import { ReportService } from '../../../service/api/report-service';
 import { ConsultantTicketSLAOverviewDTO } from '../../../model/api/ConsultantTicketSLAOverviewDTO';
-import { currentMonthRange } from '../../../service/util/currentMonthRage.util';
 import { toObservable } from '@angular/core/rxjs-interop';
 
 @Component({

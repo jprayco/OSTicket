@@ -1,7 +1,6 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { ModalButton } from '../modal/modal-button/modal-button';
 import { ModalForm } from '../modal/modal-form/modal-form';
-import { TicketForm } from '../ticketComponents/ticket-form/ticket-form';
 import { Router } from '@angular/router';
 import { ClientForm } from '../clientComponents/client-form/client-form';
 import { FormGroup } from '@angular/forms';
@@ -10,7 +9,7 @@ import { CreateTicket } from "../ticketComponents/actions/create-ticket/create-t
 
 @Component({
   selector: 'app-action-nav',
-  imports: [ModalButton, ModalForm, TicketForm, ClientForm, CreateTicket],
+  imports: [ModalButton, ModalForm, ClientForm, CreateTicket],
   templateUrl: './action-nav.html',
   styleUrl: './action-nav.scss',
 })

@@ -1,4 +1,4 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { PriortyBorderTopColor } from '../../../directives/priorty-border-top-color';
 import { PriorityTextColor } from '../../../directives/priority-text-color';
 import { TitleTextColor } from '../../../directives/title-text-color';
@@ -10,7 +10,6 @@ import { TicketResponseDTO } from '../../../model/api/TicketResponseDTO ';
 import { MinutesToDurationPipePipe } from '../../../pipe/minutes-to-duration-pipe-pipe';
 import { TicketAttachment } from '../ticket-attachment/ticket-attachment';
 import { StatusTextColor } from '../../../directives/status-text-color';
-import { TicketService } from '../../../service/api/ticket-service';
 import { Cancel } from '../actions/cancel/cancel';
 import { Close } from '../actions/close/close';
 import Keycloak from 'keycloak-js';

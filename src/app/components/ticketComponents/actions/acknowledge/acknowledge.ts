@@ -1,6 +1,5 @@
 import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { sign } from 'chart.js/helpers';
 import { Select } from '../../../form/select/select';
 import { UserService } from '../../../../service/api/user-service';
 import { TicketService } from '../../../../service/api/ticket-service';

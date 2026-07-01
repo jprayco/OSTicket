@@ -1,11 +1,10 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Layout } from '../../components/layout/layout';
 import Keycloak from 'keycloak-js';
 import { TicketItemInfo } from '../../components/ticketComponents/ticket-item-info/ticket-item-info';
 import { TicketItemComment } from '../../components/ticketComponents/ticket-item-comment/ticket-item-comment';
 import { TicketItemActivity } from '../../components/ticketComponents/ticket-item-activity/ticket-item-activity';
 import { TicketMailingItem } from '../../components/ticketComponents/ticket-mailing-item/ticket-mailing-item';
-import { TicketAttachment } from '../../components/ticketComponents/ticket-attachment/ticket-attachment';
 import { ModalButton } from '../../components/modal/modal-button/modal-button';
 import { ModalForm } from '../../components/modal/modal-form/modal-form';
 import { TicketService } from '../../service/api/ticket-service';
@@ -15,7 +14,6 @@ import { TicketMailList } from '../../service/api/ticket-mail-list';
 import { TicketResponseDTO } from '../../model/api/TicketResponseDTO ';
 import { CommentDTO } from '../../model/api/CommentDTO';
 import { CommentService } from '../../service/api/comment-service';
-import { FormBuilder, Validators } from '@angular/forms';
 import { Alert } from "../../components/alert/alert";
 import { CreateComment } from '../../components/ticketComponents/actions/create-comment/create-comment';
 import { Acknowledge } from '../../components/ticketComponents/actions/acknowledge/acknowledge';
@@ -29,7 +27,6 @@ import { AddMailing } from '../../components/ticketComponents/actions/add-mailin
     TicketItemComment,
     TicketItemActivity,
     TicketMailingItem,
-    TicketAttachment,
     ModalButton,
     ModalForm,
     CreateComment,

@@ -1,12 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Layout } from '../../components/layout/layout';
-import { SlaGrade } from '../../components/Charts/sla-grade/sla-grade';
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Chart } from '../../components/Charts/chart/chart';
-import { ChartData, ChartOptions } from 'chart.js';
-import { Observable, of } from 'rxjs';
 import { SlaOverview } from '../../components/reports/sla-overview/sla-overview';
-import { ConsultantPendingTickets } from '../../components/reports/consultant-pending-tickets/consultant-pending-tickets';
 import { ConsultantTicketStatus } from '../../components/reports/consultant-ticket-status/consultant-ticket-status';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { currentMonthRange } from '../../service/util/currentMonthRage.util';
@@ -20,10 +15,7 @@ import { SlaGradeDTO } from '../../model/api/SLAGradeDTO';
   selector: 'app-reports',
   imports: [
     Layout,
-    SlaGrade,
-    Chart,
     SlaOverview,
-    ConsultantPendingTickets,
     ConsultantTicketStatus,
     ReactiveFormsModule,
     ConsultantGrade,
