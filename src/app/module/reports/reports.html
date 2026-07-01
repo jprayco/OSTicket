@@ -6,7 +6,7 @@
       <div class="row">
         <div class="col-4">
           <div class="text-center card-container">
-            <div class="fs-5">Monthly</div>
+            <div class="fs-5">Current Month</div>
             <div>
               <span class="{{ gradeDiffMeta(SLAGrade().lastMonthDiff).colorClass }} fs-1"
                 >{{ SLAGrade().currentGradeMonthly ?? 0 | number: '1.2-2' }}
@@ -15,7 +15,7 @@
             <div>
               <small class="{{ gradeDiffMeta(SLAGrade().lastMonthDiff).colorClass }}">
                 <i class="bi {{ gradeDiffMeta(SLAGrade().lastMonthDiff).icon }}"></i>
-                <span>{{ SLAGrade().lastMonthDiff ?? 0 | number: '1.2-2' }}</span>
+                <span>{{ SLAGrade().lastMonthDiff ?? 0 | number: '1.2-2' }}%</span>
                 {{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).label }}
               </small>
             </div>
@@ -23,7 +23,7 @@
         </div>
         <div class="col-4">
           <div class="text-center card-container">
-            <div class="fs-5">Quarterly</div>
+            <div class="fs-5">Current Quarter</div>
             <div>
               <span class="{{ gradeDiffMeta(SLAGrade().lastQuarterDiff).colorClass }} fs-1"
                 >{{ SLAGrade().currentGradeQuarterly ?? 0 | number: '1.2-2' }}
@@ -32,7 +32,7 @@
             <div>
               <small class="{{ gradeDiffMeta(SLAGrade().lastQuarterDiff).colorClass }}">
                 <i class="bi {{ gradeDiffMeta(SLAGrade().lastQuarterDiff).icon }} "></i>
-                <span>{{ SLAGrade().lastQuarterDiff ?? 0 | number: '1.2-2' }}</span>
+                <span>{{ SLAGrade().lastQuarterDiff ?? 0 | number: '1.2-2' }}%</span>
                 {{ gradeDiffMeta(SLAGrade().lastQuarterDiff).label }}
               </small>
             </div>
@@ -40,7 +40,7 @@
         </div>
         <div class="col-4">
           <div class="text-center card-container">
-            <div class="fs-5">Anually</div>
+            <div class="fs-5">Current Year</div>
             <div>
               <span class="{{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).colorClass }} fs-1"
                 >{{ SLAGrade().currentGradeAnnually ?? 0 | number: '1.2-2' }}
@@ -49,7 +49,7 @@
             <div>
               <small class="{{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).colorClass }}">
                 <i class="bi {{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).icon }} "></i>
-                <span>{{ SLAGrade().lastYearAnnualDiff ?? 0 | number: '1.2-2' }}</span>
+                <span>{{ SLAGrade().lastYearAnnualDiff ?? 0 | number: '1.2-2' }}%</span>
                 {{ gradeDiffMeta(SLAGrade().lastYearAnnualDiff).label }}
               </small>
             </div>

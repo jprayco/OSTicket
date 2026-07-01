@@ -26,4 +26,10 @@ export class ReportService {
   getSLAGrade() {
     return this.http.get<any>(`${this.API_URL}/sla/sla-grade`);
   }
+
+  getPerMonthDueTickets(from: string, to: string) {
+    return this.http.get<any>(`${this.API_URL}/sla/per-month-due-tickets`, {
+      params: new HttpParams().set('from', from ?? '').set('to', to ?? ''),
+    });
+  }
 }

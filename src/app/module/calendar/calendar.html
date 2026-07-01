@@ -40,6 +40,15 @@
             <span class="day-number">{{ day.dayNumber }}</span>
 
             <div class="tickets-list">
+
+              @for (holiday of day.holidays; track $index) {
+                <div class="holiday">
+                    <i class="bi bi-bookmarks-fill me-1"></i
+                    >
+                    <abbr title="{{ holiday.description}}">{{ truncateCode(holiday.description )}} </abbr>
+                  </div>
+              }
+
               @for (ticket of visibleTickets(day.tickets); track trackById($index, ticket)) {
                 <div>
                   <div class="ticket ticket--{{ ticket.natureOfProblems.priority }}">

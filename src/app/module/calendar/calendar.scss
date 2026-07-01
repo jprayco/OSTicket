@@ -68,6 +68,23 @@
   margin-bottom: 5px;
 }
 
+.holiday {
+  background-color: #ed0303;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+  line-height: 1.4;
+}
+
 // ─── Ticket chips ─────────────────────────────────────────────────────────────
 
 .tickets-list {
@@ -85,7 +102,9 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: opacity 0.15s, transform 0.1s;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
   line-height: 1.4;
 
   &:hover {
@@ -130,10 +149,22 @@
   border-radius: 2px;
   flex-shrink: 0;
 
-  &--high    { background: #fcebeb; border: 1px solid #f09595; }
-  &--medium  { background: #faeeda; border: 1px solid #fac775; }
-  &--low     { background: #eaf3de; border: 1px solid #c0dd97; }
-  &--very_high { background: #efb0b0; border: 1px solid #fe0000; }
+  &--high {
+    background: #fcebeb;
+    border: 1px solid #f09595;
+  }
+  &--medium {
+    background: #faeeda;
+    border: 1px solid #fac775;
+  }
+  &--low {
+    background: #eaf3de;
+    border: 1px solid #c0dd97;
+  }
+  &--very_high {
+    background: #efb0b0;
+    border: 1px solid #fe0000;
+  }
 }
 
 // ─── Tooltip ──────────────────────────────────────────────────────────────────
@@ -174,8 +205,20 @@
   text-transform: capitalize;
   border-radius: 4px;
 
-  &--high    { background-color: #fcebeb !important; color: #791f1f !important; }
-  &--medium  { background-color: #faeeda !important; color: #633806 !important; }
-  &--low     { background-color: #eaf3de !important; color: #27500a !important; }
-  &--feature { background-color: #eeedfe !important; color: #3c3489 !important; }
+  &--high {
+    background-color: #fcebeb !important;
+    color: #791f1f !important;
+  }
+  &--medium {
+    background-color: #faeeda !important;
+    color: #633806 !important;
+  }
+  &--low {
+    background-color: #eaf3de !important;
+    color: #27500a !important;
+  }
+  &--feature {
+    background-color: #eeedfe !important;
+    color: #3c3489 !important;
+  }
 }

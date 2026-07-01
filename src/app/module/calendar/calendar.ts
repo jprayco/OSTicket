@@ -18,6 +18,10 @@ import { ModalForm } from '../../components/modal/modal-form/modal-form';
 import { TicketList } from '../../components/calendar/ticket-list/ticket-list';
 import { closeModal } from '../../service/util/close-modal.util';
 import { DatePipe } from '@angular/common';
+import { ReportService } from '../../service/api/report-service';
+import { HolidayService } from '../../service/api/holiday-service';
+import { sign } from 'chart.js/helpers';
+import { HolidayDTO } from '../../model/api/HolidayDTO';
 
 const MONTHS = [
   'January',
@@ -51,9 +55,10 @@ function toDateKey(date: Date): string {
   styleUrl: './calendar.scss',
 })
 export class Calendar {
-  private calendarService = inject(CalendarService);
-  private ticketService = inject(TicketService);
+  private holidayService = inject(HolidayService);
+  private reportService = inject(ReportService);
   _tickets = signal<TicketResponseDTO[]>([]);
+  holidays = signal<HolidayDTO[]>([]);
   selectedTicket = signal<TicketResponseDTO[]>([]);
   selectedDate = signal<any>('');
 
@@ -63,6 +68,7 @@ export class Calendar {
 
   ngOnInit(): void {
     this.loadTickets();
+    this.loadHoliday();
     console.log(this._tickets);
   }
 
@@ -75,21 +81,20 @@ export class Calendar {
       if (!map[key]) map[key] = [];
       map[key].push(t);
     }
+    console.log("ticketMap : ", map)
     return map;
   });
 
-  //----Fetching Date-------------------------------------------------------------
-  loadTickets(): void {
-    this.ticketService.getTicket(0, 10, 'PENDING', 1).subscribe({
-      next: (res) => {
-        this._tickets.set(res.results);
-        console.log('tickets : ', res.results);
-      },
-      error: (err) => {
-        console.error(err);
-      },
-    });
-  }
+  readonly holidayMap = computed(()=>{
+    const map: Record<string, HolidayDTO[]> = {};
+    for(const h of this.holidays()){
+      const key = h.date;
+      if(!map[key]) map[key] = [];
+      map[key].push(h);
+    }
+    console.log("holidayMap : ", map);
+    return map;
+  })
 
   setSelected(ticket: TicketResponseDTO[], date: string) {
     console.log('selected ticket', ticket);
@@ -115,6 +120,7 @@ export class Calendar {
     const y = base.getFullYear();
     const m = base.getMonth();
     const _ticketMap = this.ticketMap();
+    const _holidayMap = this.holidayMap()
     const todayKey = toDateKey(this.today);
     console.log('today', todayKey);
 
@@ -136,6 +142,7 @@ export class Calendar {
         isCurrentMonth: false,
         isToday: key === todayKey,
         tickets: _ticketMap[key] ?? [],
+        holidays: _holidayMap[key] ?? []
       });
     }
 
@@ -150,6 +157,7 @@ export class Calendar {
         isCurrentMonth: true,
         isToday: key === todayKey,
         tickets: _ticketMap[key] ?? [],
+        holidays: _holidayMap[key] ?? []
       });
     }
 
@@ -165,43 +173,65 @@ export class Calendar {
         isCurrentMonth: false,
         isToday: key === todayKey,
         tickets: _ticketMap[key] ?? [],
+        holidays: _holidayMap[key] ?? []
       });
     }
 
     return days;
   });
 
-  // ─── Tooltip ─────────────────────────────────────────────────────────────────
-  readonly tooltip = signal<{ ticket: TicketResponseDTO; x: number; y: number } | null>(null);
-
-  showTooltip(event: MouseEvent, ticket: TicketResponseDTO): void {
-    this.tooltip.set({
-      ticket,
-      x: Math.min(event.clientX + 14, window.innerWidth - 240),
-      y: Math.min(event.clientY + 14, window.innerHeight - 140),
-    });
-  }
-
-  hideTooltip(): void {
-    this.tooltip.set(null);
-  }
-
-  @HostListener('document:scroll')
-  onScroll(): void {
-    this.hideTooltip();
-  }
+  readonly visibleGridRange = computed(() => {
+    const days = this.calendarDays();
+    return {
+      start: days[0].date,
+      end: days[days.length - 1].date,
+      startKey: this.formatDateTime(new Date(days[0].dateKey), 'start'),
+      endKey: this.formatDateTime(new Date(days[days.length - 1].dateKey), 'end'),
+    };
+  });
 
   // ─── Navigation ──────────────────────────────────────────────────────────────
   prevMonth(): void {
     this._currentMonth.update((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1));
+    this.loadTickets();
   }
 
   nextMonth(): void {
     this._currentMonth.update((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1));
+    this.loadTickets();
   }
 
   goToday(): void {
     this._currentMonth.set(new Date(this.today.getFullYear(), this.today.getMonth(), 1));
+    this.loadTickets();
+  }
+
+  //----Fetching Tickets-------------------------------------------------------------
+  loadTickets(): void {
+    this.reportService
+      .getPerMonthDueTickets(this.visibleGridRange().startKey, this.visibleGridRange().endKey)
+      .subscribe({
+        next: (res) => {
+          this._tickets.set(res);
+          console.log('tickets : ', res);
+        },
+        error: (err) => {
+          console.error(err);
+        },
+      });
+  }
+
+  loadHoliday(): void {
+    this.holidayService.getHoliday()
+    .subscribe({
+      next:(res)=>{
+        this.holidays.set(res);
+        console.log("holidays : ", res)
+      },
+      error: (err) =>{
+        console.error(err)
+      }
+    })
   }
 
   // ─── Template helpers ────────────────────────────────────────────────────────
@@ -228,5 +258,13 @@ export class Calendar {
   _closeModal(id: string): void {
     console.log('close', id);
     closeModal(id);
+  }
+
+  formatDateTime(date: Date, time: 'start' | 'end'): string {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    const t = time === 'start' ? '00:00:00' : '23:59:59';
+    return `${y}-${m}-${d} ${t}`;
   }
 }

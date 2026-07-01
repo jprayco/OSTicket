@@ -1,3 +1,4 @@
+import { HolidayDTO } from "../../model/api/HolidayDTO";
 import { TicketResponseDTO } from "../../model/api/TicketResponseDTO ";
 
 export type TicketPriority = 'high' | 'medium' | 'low' | 'feature';
@@ -17,4 +18,5 @@ export interface CalendarDay {
   isCurrentMonth: boolean;
   isToday: boolean;
   tickets: TicketResponseDTO[];
+  holidays: HolidayDTO[];
 }
