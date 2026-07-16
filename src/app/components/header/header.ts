@@ -34,6 +34,8 @@ export class Header {
     '/reports': 'Reports',
     '/ticket-settings': 'Ticket Settings',
     '/logs': 'Logs',
+    '/calendar': 'Calendar',
+    '/user-management': 'User Management',
   };
 
   get currentPage(): string {
@@ -51,6 +53,10 @@ export class Header {
 
     if (url.match(/^\/ticket\//)) {
       return 'Ticket';
+    }
+
+    if (url.match(/^\/user-management\//)) {
+      return 'User Management';
     }
 
     return '';

@@ -5,11 +5,12 @@ import { Router } from '@angular/router';
 import { ClientForm } from '../clientComponents/client-form/client-form';
 import { FormGroup } from '@angular/forms';
 import Keycloak from 'keycloak-js';
-import { CreateTicket } from "../ticketComponents/actions/create-ticket/create-ticket";
+import { CreateTicket } from '../ticketComponents/actions/create-ticket/create-ticket';
+import { UserForm } from "../userManagementComponents/user-form/user-form";
 
 @Component({
   selector: 'app-action-nav',
-  imports: [ModalButton, ModalForm, ClientForm, CreateTicket],
+  imports: [ModalButton, ModalForm, ClientForm, CreateTicket, UserForm],
   templateUrl: './action-nav.html',
   styleUrl: './action-nav.scss',
 })
@@ -30,6 +31,14 @@ export class ActionNav {
 
   isCurrentPageClient() {
     if (this.currentPage === '/client') {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  isCurrentPageUM() {
+    if (this.currentPage === '/user-management') {
       return true;
     } else {
       return false;

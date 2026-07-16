@@ -1,0 +1,81 @@
+<app-layout>
+  @if (isloading()) {
+    <app-loading />
+  }
+  <app-action-nav
+    (onSuccess)="handleSuccess($event)"
+    (onError)="handleError($event)"
+    (onLoading)="isloading.set($event)"
+  />
+  <app-table
+    [currentPage]="currentPage()"
+    [totalElements]="totalElements()"
+    [pageSize]="pageSize()"
+    [hasNextPage]="hasNextPage()"
+    (pageChange)="goToPage($event)"
+  >
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Status</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (u of users(); track $index) {
+        <tr>
+          <td>{{ u.firstName }} {{ u.lastName }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <div>
+              @if (u.enabled) {
+                <span class="text-success">Active</span>
+              } @else {
+                <span class="text-warning">Disabled</span>
+              }
+            </div>
+          </td>
+          <td>
+            <app-modal-button
+              [modalId]="'view-user'"
+              [btnName]="'View'"
+              [btnIcon]="''"
+              [btnStyle]="'btn btn-blue'"
+              (click)="setSelected(u.id, u.email)"
+            />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </app-table>
+  <app-modal-form [modalId]="'view-user'" [title]="'Info'">
+    <app-user-info [id]="selectedUser()"/>
+  </app-modal-form>
+  <app-modal-form [modalId]="'update-cred'" [title]="'Update Password'">
+    <app-update-credentials
+      [id]="selectedUser()"
+      [email]="selectedUserEmail()"
+      (onSuccess)="handleSuccess($event)"
+      (onError)="handleError($event)"
+    />
+  </app-modal-form>
+  <app-modal-form [modalId]="'edit-user'" [title]="'Edit Info'"> update user </app-modal-form>
+  @if (successMessage()) {
+    <app-alert
+      [message]="successMessage()"
+      type="success"
+      title="Success"
+      (dismiss)="successMessage.set('')"
+    />
+  }
+
+  @if (errorMessage()) {
+    <app-alert
+      [message]="errorMessage()"
+      type="danger"
+      title="Error"
+      (dismiss)="errorMessage.set('')"
+    />
+  }
+</app-layout>

@@ -1,0 +1,70 @@
+<div>
+  <div class="d-flex justify-content-between">
+    <h4>{{ user()?.firstName }} {{ user()?.lastName }}</h4>
+    <div class="d-flex">
+      @if (user()?.enabled) {
+        <div class="text-warning mx-1">
+          <button class="btn btn-warning"><i class="bi bi-dash-circle"></i></button>
+        </div>
+      } @else {
+        <div class="text-success mx-1">
+          <button class="btn btn-success"><i class="bi bi-app-indicator"></i></button>
+        </div>
+      }
+      <div class="text-secondary mx-1">
+        <app-modal-button
+          [modalId]="'update-cred'"
+          [btnName]="''"
+          [btnIcon]="'bi bi-shield-fill-plus'"
+          [btnStyle]="'btn btn-secondary'"
+        />
+      </div>
+      <div class="text-primary mx-1">
+        <app-modal-button
+          [modalId]="'edit-user'"
+          [btnName]="''"
+          [btnIcon]="'bi bi-pencil-square'"
+          [btnStyle]="'btn btn-primary'"
+        />
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div class="">
+    <div class="row">
+      <div class="col-3">
+        <div class="fw-bold text-blue text-end">Id :</div>
+        <div class="fw-bold text-blue text-end">Email :</div>
+        <div class="fw-bold text-blue text-end">Groups :</div>
+        <div class="fw-bold text-blue text-end">Role :</div>
+        <div class="fw-bold text-blue text-end">Status :</div>
+        <div class="fw-bold text-blue text-end">Username :</div>
+      </div>
+      <div class="col-9">
+        <div>{{id()}} </div>
+        <div>{{ user()?.email }}</div>
+        @for (g of user()?.groups; track $index) {
+          <div>{{ g.name }}</div>
+        }
+        @for (c of user()?.clientRoles; track $index) {
+          <div>{{ c }}</div>
+        }
+        <div>
+          @if (user()?.enabled) {
+            <span class="text-success">Active</span>
+          } @else {
+            <span class="text-warning">Disabled</span>
+          }
+        </div>
+        <div class="">{{ user()?.username }}</div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end">
+      <div>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -5,4 +5,10 @@ export interface UserDTO {
   lastName: string;
   name: string;
   username: string;
+  enabled: boolean;
+  groups: {
+    id:string;
+    name:string;
+  }[]
+  clientRoles:string[]
 }

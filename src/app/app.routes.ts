@@ -175,6 +175,12 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'user-management',
+    loadComponent: () => {
+      return import('./module/user-management/user-management').then((m) => m.UserManagement);
+    },
+  },
+  {
     path: '**',
     loadComponent: () => {
       return import('./module/not-found/not-found').then((m) => m.NotFound);

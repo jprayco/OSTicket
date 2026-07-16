@@ -1,5 +1,17 @@
 <div class="d-flex justify-content-end my-3 px-4">
   <div class="d-flex">
+    @if (isCurrentPageUM()) {
+      <app-modal-button
+        [modalId]="'add-user'"
+        [btnName]="'Add User'"
+        [btnIcon]="'bi bi-plus'"
+        [btnStyle]="'btn btn-blue'"
+      />
+      <app-modal-form [modalId]="'add-user'" [title]="'Add User'">
+        <app-user-form (onSuccess)="onSuccess.emit($event)" (onError)="onError.emit($event)" />
+      </app-modal-form>
+    }
+
     @if (isCurrentPageClient()) {
       <app-modal-button
         [modalId]="'add-client'"

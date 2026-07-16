@@ -1,0 +1,16 @@
+<div class="m-4">
+  <div class="">
+    <table class="table table-light table-striped table-borderless">
+      <ng-content></ng-content>
+    </table>
+  </div>
+  <div class="mt-3">
+    <app-pagination
+      [currentPage]="currentPage()"
+      [totalElements]="totalElements()"
+      [pageSize]="pageSize()"
+      [hasNextPage]="hasNextPage()"
+      (pageChange)="goToPage($event)"
+    />
+  </div>
+</div>

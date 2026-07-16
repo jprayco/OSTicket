@@ -19,6 +19,7 @@ export class Sidebar {
   nav_reports_user_role = ['Admin', 'Helpdesk'];
   nav_ticket_settings_user_role = ['Admin'];
   nav_logs_user_role = ['Admin'];
+  nav_user_management_user_role = ['Admin'];
 
   hasAccess(allowedRoles: string[]): boolean {
     return this.user_roles.some((role) => allowedRoles.includes(role));

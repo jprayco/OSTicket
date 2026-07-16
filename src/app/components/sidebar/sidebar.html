@@ -151,5 +151,13 @@
       [navLink]="'/calendar'"
       [className]="'sidebar-item'"
     />
+    @if (hasAccess(nav_user_management_user_role)) {
+      <app-sidebar-item
+        [itemName]="'User Management'"
+        [itemIcon]="'bi bi-person-lines-fill'"
+        [navLink]="'/user-management'"
+        [className]="'sidebar-item'"
+      />
+    }
   </div>
 </div>

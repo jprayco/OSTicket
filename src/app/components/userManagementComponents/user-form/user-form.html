@@ -1,0 +1,91 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="fname" class="">First Name: </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <app-input [form]="form" name="fname" label="First Name" />
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="lname" class="">Last Name : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <app-input [form]="form" name="lname" label="Last Name" />
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="email" class="">Email : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <app-input [form]="form" name="email" label="Email" />
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="role" class="">Role : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <app-select [form]="form" name="role" label="Role">
+        <option value="" disabled selected>--</option>
+        <option value="Admin">Admin</option>
+        <option value="Client">Client</option>
+        <option value="Consultant">Consultant</option>
+        <option value="Helpdesk">Helpdesk</option>
+      </app-select>
+    </div>
+  </div>
+  @if (selectedRole() === 'Client') {
+    <div class="m-0 p-0 mb-1 row">
+      <div class="col-4 p-0 m-0">
+        <label for="company" class="">Company : </label>
+      </div>
+      <div class="col-8 p-0 m-0">
+        <app-select [form]="form" name="company" label="Company">
+          <option value="" disabled selected>--</option>
+          @for (c of company(); track $index) {
+            <option [value]="c.id">{{ c.name }}</option>
+          }
+        </app-select>
+      </div>
+    </div>
+  }
+
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="uname" class="">Username : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <app-input [form]="form" name="uname" label="Username" />
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="password" class="">Password : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <app-input [form]="form" name="password" label="Password" [type]="'password'" />
+    </div>
+  </div>
+  <div class="m-0 p-0 mb-1 row">
+    <div class="col-4 p-0 m-0">
+      <label for="repass" class="">Re-Type Password : </label>
+    </div>
+    <div class="col-8 p-0 m-0">
+      <app-input [form]="form" name="repass" label="Re-Type Password" [type]="'password'" />
+      @if (form.get('repass')?.hasError('mismatch')) {
+        <small class="text-danger">Password do not match</small>
+      }
+    </div>
+  </div>
+  <div class="d-flex justify-content-end">
+    <div>
+      <button type="submit" class="btn btn-blue mx-2">Add</button>
+      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">
+        Cancel
+      </button>
+    </div>
+  </div>
+</form>

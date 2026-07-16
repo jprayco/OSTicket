@@ -7,10 +7,11 @@ import { CommonModule } from '@angular/common';
 import { Alert } from '../../components/alert/alert';
 import { Pagination } from '../../components/pagination/pagination';
 import { Loading } from '../../components/loading/loading';
+import { Table } from "../../components/table/table";
 
 @Component({
   selector: 'app-client',
-  imports: [Layout, ActionNav, ReactiveFormsModule, CommonModule, Alert, Pagination, Loading],
+  imports: [Layout, ActionNav, ReactiveFormsModule, CommonModule, Alert, Pagination, Loading, Table],
   templateUrl: './client.html',
   styleUrl: './client.scss',
 })
@@ -55,6 +56,5 @@ export class Client {
   handleError(message: string): void {
     this.errorMessage.set(message);
   }
-
 
 }
